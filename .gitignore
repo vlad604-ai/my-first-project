@@ -1,0 +1,5 @@
+__pycache__/
+*.wav
+*.raw.wav
+chantiers/*/exports/preview/
+chantiers/*/exports/log*.txt
