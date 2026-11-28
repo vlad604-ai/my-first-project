@@ -6,7 +6,7 @@
 
 ---
 
-## VERSION A — Cinématique premium (20 s)
+## VERSION A — Cinématique premium (20 s) — *non retenue*
 `exports/DOMOVA_comptoir_A_cinematique_20s.mp4`
 
 | Temps | Image | Texte à l'écran | Transition |
@@ -36,7 +36,7 @@
 ---
 
 ## VERSION B — TikTok viral (15 s)
-`exports/DOMOVA_comptoir_B_tiktok_15s.mp4`
+`exports/DOMOVA_comptoir_B_tiktok_15s_v2.mp4` — photos entières, sans musique
 
 | Temps | Image | Texte à l'écran | Transition |
 |---|---|---|---|
@@ -49,7 +49,7 @@
 | 12,5–15 s | Écran final bordeaux | Logo · « Votre projet commence ici. » · DEMANDEZ VOTRE DEVIS · « Abonnez-vous pour le prochain chantier » · @domova.btp | — |
 
 - **Accroche** : « Ce comptoir ? C'était ça. »
-- **Musique** : rythmique 120 BPM avec montée et drop au moment de la révélation (composition originale). 👉 Pour plus de portée, remplacez-la par un son tendance dans TikTok (même tempo, drop autour de 6 s).
+- **Musique** : aucune (à ajouter dans l'app). Conseil : un son tendance énergique, avec le drop calé sur le slider à 6 s.
 
 **TikTok**
 > Attends le slider 👀 De l'ossature métal au comptoir bois + LED. Vous auriez deviné ? 👇 Abonne-toi @domova.btp pour le prochain chantier.
@@ -64,7 +64,7 @@
 ---
 
 ## VERSION C — Publicité commerciale (30 s)
-`exports/DOMOVA_comptoir_C_commerciale_30s.mp4`
+`exports/DOMOVA_comptoir_C_commerciale_30s_v2.mp4` — photos entières, sans musique
 
 | Temps | Image | Texte à l'écran | Transition |
 |---|---|---|---|
@@ -79,7 +79,7 @@
 
 - **Accroche** : « Un accueil qui marque les esprits. »
 - **Conclusion** : « Vous avez un projet ? Confiez-le à DOMOVA. »
-- **Musique** : pop corporate lumineuse 100 BPM (composition originale).
+- **Musique** : aucune (à ajouter dans l'app). Conseil : son positif et posé, le temps fort calé sur l'arche à 14 s.
 
 **Facebook / Instagram (publicité)**
 > Votre espace d'accueil est la première image de votre entreprise.

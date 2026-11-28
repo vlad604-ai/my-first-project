@@ -51,12 +51,18 @@ Sur vidéo de chantier : version **blanche** ou **crème/or**, avec une ombre tr
 - `fonts/` : Jost Light / Regular / Medium / SemiBold.
 - À remplacer par les fichiers sources vectoriels (SVG / AI / PDF) dès réception pour une netteté maximale.
 
+## Cadrage et son (retours client)
+
+- **Photos entières par défaut** : les photos de chantier sont en grand angle, il faut tout voir. Mise en page « fenêtre » : la photo occupe toute la largeur (1080 × 810 pour du 4:3), centrée, sur un fond flou et assombri de la même photo, avec un filet champagne en haut et en bas. Titres et étiquettes au-dessus de la photo, puces de savoir-faire en dessous. Zooms de détail modérés uniquement.
+- **Pas de musique** : export avec une piste muette, la musique est ajoutée par DOMOVA dans l'application. Pas d'effets sonores sauf demande.
+- **Formats préférés** : TikTok rythmé (15 s) et publicité commerciale (30 s).
+
 ## 3. Format technique
 
 - 1080 × 1920 (9:16), 30 fps, H.264 High, CRF 18, yuv420p, AAC 192 kbps, `+faststart`.
 - Durées : 15 s, 20 s ou 30 s.
 - Zones de sécurité : garder textes et logo hors des 220 px du haut et des 380 px du bas (interfaces TikTok/Reels), marges latérales 90 px.
-- Photos fixes animées par Ken Burns maîtrisé (zoom 3–8 %, panoramique lent), jamais d'extrapolation d'image.
+- Photos fixes animées par un zoom lent très léger dans la fenêtre (≤ 10 %), jamais d'extrapolation d'image.
 
 ## 4. Structure de base (20 s — indicative)
 

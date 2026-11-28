@@ -1,6 +1,7 @@
 """Chantier « Comptoir d'accueil sur mesure » — 3 versions DOMOVA (A cinématique, B TikTok, C commerciale).
 
-Usage : python3 montage.py [A|B|C ...] [--preview]
+Usage : python3 montage.py [A|B|C|B2|C2 ...] [--preview]
+V2 = version retenue : photos montrées en entier, export sans musique (ajoutée par le client).
 """
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "brand"))
 
 import domova_audio as au  # noqa: E402
-from domova_fx import (CREME, Clip, Shot, Transition, W, H, cam, ease_io, ease_out, endcard, ov_chip,  # noqa: E402
+from domova_fx import (CREME, Clip, Shot, FramedShot, WIN_TOP, WIN_BOT, Transition, W, H, cam, ease_io, ease_out, endcard, ov_chip,  # noqa: E402
                        ov_grade, ov_label, ov_text, load_photo, render_timeline, shot_clip, tr_arch, tr_dip,
                        tr_dissolve_zoom, tr_flash, tr_slider, tr_whip, text_layer, paste, anim_in_out)
 
@@ -291,10 +292,109 @@ def audio_c(path):
     return m.render(path, rt=2.6, fade_out=1.5)
 
 
+# ================================================================== V2 : photos entières, sans musique
+# Cadrages (cx, cy, largeur source) : largeur = largeur de l'image -> photo entière
+I1_FULL, I1_PUSH = (1288, 966, 2576), (1330, 990, 2400)
+I1_LASER_F = ((1420, 1400, 1500), (1440, 1420, 1400))
+I1_BACK_F = ((1060, 1150, 1500), (1060, 1150, 1400))
+I2_FULL = (1288, 966, 2576)
+I3_FULL, I3_PUSH = (800, 600, 1600), (790, 610, 1460)
+A3F = (800, 595, 1580)          # après, calé sur…
+A2F = map23(*A3F)               # …pendant (prises électriques superposées)
+DF_LED = ((660, 820, 1000), (800, 820, 940))
+DF_CURVE = ((1000, 780, 1000), (980, 790, 940))
+DF_SHELF = ((1150, 470, 1000), (1170, 480, 940))
+DF_MOUL = ((800, 400, 1150), (810, 410, 1080))
+
+TXT_Y = 365                     # titres au-dessus de la photo
+LAB = dict(x=64, y=WIN_TOP - 46)  # étiquette juste au-dessus de la photo
+CHIP_Y = WIN_BOT + 90           # puces sous la photo
+
+
+def F(img, k0, k1=None, kick=0.0):
+    return FramedShot(img, k0, k1 or k0, kick=kick)
+
+
+def lab(word, t0, t1):
+    return ov_label(word, t0, t1, **LAB)
+
+
+def slider_swipes_f():
+    s2, s3 = F(IMG2, A2F), F(IMG3, A3F)
+
+    def pos(t):
+        if t < 0.5:
+            return 1 - ease_io(t / 0.5) * 0.98
+        if t < 0.9:
+            return 0.02
+        if t < 1.5:
+            return 0.02 + 0.98 * ease_io((t - 0.9) / 0.6)
+        return 1.0
+
+    def render(t, dur):
+        p = pos(t)
+        return tr_slider(s2.frame(0, 1), s3.frame(0, 1), p, handle=0.03 < p < 0.97)
+    return render
+
+
+def version_b2():
+    D = 15.0
+    big = dict(size=84, weight="Medium", tracking=0.08, y=TXT_Y)
+    hook = ov_text("CE COMPTOIR ?", 0.05, 1.0, **big)
+    was = ov_text("C'ÉTAIT ÇA.", 1.05, 2.0, **big)
+    lab1 = lab("AVANT", 1.0, 3.9)
+    det = ov_text("Sur mesure,\njusqu'au moindre détail.", 8.05, 9.95, y=TXT_Y, size=60)
+    clips = [
+        shot_clip(0.0, 1.15, F(IMG3, I3_FULL, I3_PUSH, kick=0.05), [hook]),
+        shot_clip(1.0, 2.0, F(IMG1, I1_FULL, I1_PUSH, kick=0.06), [was, lab1]),
+        shot_clip(2.0, 2.5, F(IMG1, *I1_LASER_F, kick=0.06), [lab1]),
+        shot_clip(2.5, 3.0, F(IMG1, *I1_BACK_F, kick=0.06), [lab1]),
+        shot_clip(3.0, 4.15, F(IMG1, I1_FULL, I1_PUSH, kick=0.05), [lab1]),
+        shot_clip(3.85, 6.4, F(IMG2, I2_FULL, A2F), [lab("PENDANT", 4.15, 5.55),
+                  ov_text("MOULURES.\nPLAN DE TRAVAIL.", 4.2, 5.55, y=TXT_Y, size=64, weight="Medium", tracking=0.06)]),
+        shot_clip(5.6, 8.0, F(IMG3, A3F, I3_PUSH), [lab("APRÈS", 6.4, 7.95), ov_text("LE RÉSULTAT.", 6.45, 7.95, **big)]),
+        shot_clip(8.0, 8.5, F(IMG3, *DF_LED, kick=0.06), [det]),
+        shot_clip(8.5, 9.0, F(IMG3, *DF_CURVE, kick=0.06), [det]),
+        shot_clip(9.0, 9.5, F(IMG3, *DF_SHELF, kick=0.06), [det]),
+        shot_clip(9.5, 10.0, F(IMG3, *DF_MOUL, kick=0.06), [det]),
+        Clip(10.0, 12.65, slider_swipes_f(), [lab("APRÈS", 11.5, 12.6),
+             ov_text("AVANT  ·  APRÈS", 10.05, 12.6, y=TXT_Y, size=70, weight="Medium", tracking=0.1)]),
+        Clip(12.5, D, endcard("bordeaux", ("Votre projet commence ici.",), "DEMANDEZ VOTRE DEVIS",
+                              "Abonnez-vous pour le prochain chantier")),
+    ]
+    trs = [Transition(1.0, 1.15, tr_flash), Transition(3.85, 4.15, tr_whip),
+           Transition(5.6, 6.4, lambda a, b, p: tr_slider(a, b, p)), Transition(12.5, 12.65, tr_flash)]
+    return D, clips, trs
+
+
+def version_c2():
+    D = 30.0
+    clips = [
+        shot_clip(0.0, 4.0, F(IMG3, I3_FULL, I3_PUSH), [lab("RÉALISATION DOMOVA", 0.3, 3.5),
+                  ov_text("Un accueil qui\nmarque les esprits.", 0.4, 3.5, y=TXT_Y)]),
+        shot_clip(3.6, 9.2, F(IMG1, I1_FULL, I1_PUSH), [lab("AVANT", 4.2, 8.6), ov_chip("Ossature métallique", 4.7, 8.5, y=CHIP_Y)]),
+        shot_clip(8.6, 15.0, F(IMG2, I2_FULL, A2F), [lab("PENDANT", 9.4, 13.3),
+                  ov_chip("Moulures murales", 9.7, 11.6, y=CHIP_Y), ov_chip("Plan de travail", 11.8, 13.3, y=CHIP_Y)]),
+        shot_clip(13.4, 18.3, F(IMG3, A3F, I3_PUSH), [lab("APRÈS", 15.0, 17.7),
+                  ov_chip("Comptoir d'accueil sur mesure", 15.2, 17.7, y=CHIP_Y)]),
+        shot_clip(17.8, 20.9, F(IMG3, *DF_LED), [ov_chip("Éclairage LED intégré", 18.3, 20.3, y=CHIP_Y)]),
+        shot_clip(20.4, 23.5, F(IMG3, *DF_CURVE), [ov_chip("Habillage bois arrondi", 20.9, 22.9, y=CHIP_Y)]),
+        shot_clip(23.0, 25.8, F(IMG3, *DF_SHELF), [ov_chip("Étagères et moulures", 23.5, 25.1, y=CHIP_Y)]),
+        Clip(25.2, D, endcard("creme", ("Vous avez un projet ?", "Confiez-le à DOMOVA."), "DEMANDEZ VOTRE DEVIS")),
+    ]
+    trs = [Transition(3.6, 4.0, tr_whip), Transition(8.6, 9.2, tr_dissolve_zoom), Transition(13.4, 15.0, tr_arch),
+           Transition(17.8, 18.3, tr_dissolve_zoom), Transition(20.4, 20.9, tr_dissolve_zoom),
+           Transition(23.0, 23.5, tr_dissolve_zoom), Transition(25.2, 25.8, tr_dip(CREME))]
+    return D, clips, trs
+
+
 VERSIONS = {
     "A": ("DOMOVA_comptoir_A_cinematique_20s", version_a, audio_a),
     "B": ("DOMOVA_comptoir_B_tiktok_15s", version_b, audio_b),
     "C": ("DOMOVA_comptoir_C_commerciale_30s", version_c, audio_c),
+    # V2 (retours client) : photos entières, sans musique
+    "B2": ("DOMOVA_comptoir_B_tiktok_15s_v2", version_b2, None),
+    "C2": ("DOMOVA_comptoir_C_commerciale_30s_v2", version_c2, None),
 }
 
 if __name__ == "__main__":
@@ -308,6 +408,6 @@ if __name__ == "__main__":
             render_timeline(clips, trs, D, None, preview_times=times, preview_dir=OUT / "preview" / v)
             print("preview", v)
             continue
-        wav = af(OUT / f"{name}.wav")
+        wav = af(OUT / f"{name}.wav") if af else "silent"
         render_timeline(clips, trs, D, OUT / f"{name}.mp4", audio_path=wav)
         print("ok", OUT / f"{name}.mp4")

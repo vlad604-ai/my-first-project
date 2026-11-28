@@ -111,6 +111,70 @@ class Shot:
         return cam(self.img, cx, cy, h)
 
 
+# ---------------------------------------------------------------- photo entière (format « fenêtre »)
+WIN_W = W
+WIN_H = round(W * 3 / 4)                  # 810 px pour une photo 4:3
+WIN_Y = (H - WIN_H) // 2                  # 555 : fenêtre centrée verticalement
+WIN_TOP, WIN_BOT = WIN_Y, WIN_Y + WIN_H   # zones texte : au-dessus (titres) et en dessous (puces)
+
+
+def framed_background(img, dim=0.30, blur=38):
+    """Fond plein écran : la même photo, agrandie, très floutée et assombrie (aucun détail inventé)."""
+    ih, iw = img.shape[:2]
+    s = H / ih
+    small = cv2.resize(img, (int(iw * s / 4), int(H / 4)), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), blur / 4)
+    big = cv2.resize(small, (int(iw * s), H), interpolation=cv2.INTER_CUBIC)
+    x0 = (big.shape[1] - W) // 2
+    bg = big[:, x0:x0 + W]
+    grey = bg.mean(axis=2, keepdims=True)
+    bg = lerp(grey, bg, 0.6) * dim
+    return np.ascontiguousarray(bg, dtype=np.float32)
+
+
+def cam_window(img, cx, cy, w):
+    """Recadrage 4:3 (largeur w en px source) -> fenêtre 1080x810. w = largeur image = photo entière."""
+    ih, iw = img.shape[:2]
+    w = min(w, iw, ih * 4 / 3)
+    h = w * 3 / 4
+    cx = min(max(cx, w / 2), iw - w / 2)
+    cy = min(max(cy, h / 2), ih - h / 2)
+    s = WIN_W / w
+    M = np.float32([[s, 0, -(cx - w / 2) * s], [0, s, -(cy - h / 2) * s]])
+    return cv2.warpAffine(img, M, (WIN_W, WIN_H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
+_BG_CACHE = {}
+
+
+@dataclass
+class FramedShot:
+    """Photo montrée en entier (ou presque) dans une fenêtre pleine largeur, sur fond flou de la même photo.
+    k0/k1 = (cx, cy, largeur source)."""
+    img: np.ndarray
+    k0: tuple
+    k1: tuple
+    ease: Callable = ease_io
+    kick: float = 0.0
+    kick_dur: float = 0.28
+    hairline: bool = True
+
+    def frame(self, t, dur):
+        key = id(self.img)
+        if key not in _BG_CACHE:
+            _BG_CACHE[key] = framed_background(self.img)
+        f = _BG_CACHE[key].copy()
+        p = self.ease(t / dur if dur > 0 else 1)
+        cx, cy, w = (lerp(a, b, p) for a, b in zip(self.k0, self.k1))
+        if self.kick:
+            w *= 1 - self.kick * (1 - ease_out(t / self.kick_dur))
+        f[WIN_TOP:WIN_BOT] = cam_window(self.img, cx, cy, w)
+        if self.hairline:
+            for y in (WIN_TOP, WIN_BOT - 2):
+                f[y:y + 2] = lerp(f[y:y + 2], CHAMPAGNE, 0.75)
+        return f
+
+
 @dataclass
 class Clip:
     start: float
@@ -544,12 +608,14 @@ def render_timeline(clips, transitions, duration, out_path, audio_path=None, pre
         return
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
-    if audio_path:
+    if audio_path == "silent":  # piste muette (compatibilité apps), musique ajoutée par le client
+        cmd += ["-f", "lavfi", "-t", str(duration), "-i", "anullsrc=r=44100:cl=stereo"]
+    elif audio_path:
         cmd += ["-i", str(audio_path)]
     cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-r", str(FPS), "-movflags", "+faststart"]
     if audio_path:
-        cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
+        cmd += ["-c:a", "aac", "-b:a", "128k" if audio_path == "silent" else "192k", "-shortest"]
     cmd += [str(out_path)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(round(duration * FPS))
