@@ -30,7 +30,8 @@ Sur vidéo de chantier : version **blanche** ou **crème/or**, avec une ombre tr
 - Textes : Jost Regular, casse normale.
 - Petites étiquettes (AVANT / APRÈS, CTA) : Jost Medium, capitales espacées, en doré.
 
-**Coordonnées vues sur la charte (à confirmer)** : site `domova.fr`, compte `@domova.btp`, mention « Tous corps d'état », bouton « Demander un devis ».
+**Réseaux (confirmé)** : **@domova.btp** sur Instagram, TikTok et WhatsApp — présent sur chaque écran final (icônes + identifiant) et dans chaque description / appel à l'action.
+**À confirmer** : site `domova.fr`, mention « Tous corps d'état ».
 
 ## 2. Signature DOMOVA (éléments récurrents qui rendent les vidéos reconnaissables)
 
@@ -39,7 +40,7 @@ Sur vidéo de chantier : version **blanche** ou **crème/or**, avec une ombre tr
 3. **Le volet bordeaux** : transition secondaire, un volet vertical bordeaux très fin (≈ 6 px) qui balaie l'écran.
 4. **Étiquettes AVANT / APRÈS** : petites capitales espacées, en doré, coin supérieur gauche, comme sur la grille Instagram de la charte.
 5. **Texte** : apparition en fondu + légère montée (8–12 px, 300–400 ms), ombre douce, jamais d'effets « néon » ou rebonds.
-6. **Écran final (2 s)** : fond crème `#F3E9DC` (logo bordeaux) ou bordeaux `#4A1420` (logo crème/or) ; logo vertical centré, filet champagne, « Votre projet commence ici. », « DEMANDEZ VOTRE DEVIS » en doré, `domova.fr`. Aperçus : `brand/apercus/`.
+6. **Écran final (2 s)** : fond crème `#F3E9DC` (logo bordeaux) ou bordeaux `#4A1420` (logo crème/or) ; logo vertical centré, filet champagne, « Votre projet commence ici. », « DEMANDEZ VOTRE DEVIS » en doré, rangée d'icônes Instagram · TikTok · WhatsApp + @domova.btp. Aperçus : `brand/apercus/`.
 7. **Étalonnage** : naturel, légèrement chaud, contraste doux, noirs profonds sans écrasement. Aucune modification du résultat réel.
 
 ## Ressources de marque (`brand/`)

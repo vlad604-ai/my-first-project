@@ -16,7 +16,7 @@
 | 10–13,7 s | Résultat | APRÈS · « Un accueil sur mesure. » | Fondu zoomé |
 | 13,7–15,7 s | Détail tasseaux + LED | « Chaque détail compte. » | Fondu zoomé |
 | 15,7–17,7 s | Étagères + moulures | « Chaque finition aussi. » | Fondu crème |
-| 17,7–20 s | Écran final crème | Logo · « De l'idée à la réalisation. » · DEMANDEZ VOTRE DEVIS | — |
+| 17,7–20 s | Écran final crème | Logo · « De l'idée à la réalisation. » · DEMANDEZ VOTRE DEVIS · Instagram / TikTok / WhatsApp @domova.btp | — |
 
 - **Accroche** : « Tout commence par la structure. »
 - **Conclusion** : « De l'idée à la réalisation. » + logo DOMOVA
@@ -26,12 +26,12 @@
 > De l'ossature métallique au comptoir d'accueil sur mesure. ✨
 > Moulures murales, habillage bois arrondi, éclairage LED intégré : chaque détail a été pensé pour créer un accueil chaleureux et élégant.
 >
-> Vous avez un projet d'aménagement ? Demandez votre devis en message privé.
+> Vous avez un projet d'aménagement ? Demandez votre devis en message privé ou sur WhatsApp : @domova.btp
 >
 > #domova #amenagementinterieur #comptoirsurmesure #agencementsurmesure #renovation #moulures #tasseauxbois #eclairageled #designinterieur #avantapres #artisan #travaux #architectureinterieure #localcommercial
 
 **TikTok**
-> Tout commence par une structure… et finit comme ça 🤍 #avantapres #renovation #amenagementinterieur #comptoirsurmesure #domova #chantier #artisan #designinterieur
+> Tout commence par une structure… et finit comme ça 🤍 Devis : @domova.btp (insta, TikTok, WhatsApp) #avantapres #renovation #amenagementinterieur #comptoirsurmesure #domova #chantier #artisan #designinterieur
 
 ---
 
@@ -46,19 +46,19 @@
 | 6–8 s | Résultat | APRÈS · « LE RÉSULTAT. » | Coupes sur le tempo |
 | 8–10 s | 4 détails (LED, arrondi, étagères, moulures) | « Sur mesure, jusqu'au moindre détail. » | Slider aller-retour |
 | 10–12,5 s | Avant ↔ après superposés | « AVANT · APRÈS » | Flash |
-| 12,5–15 s | Écran final bordeaux | Logo · « Votre projet commence ici. » · DEMANDEZ VOTRE DEVIS · « Abonnez-vous pour le prochain chantier » | — |
+| 12,5–15 s | Écran final bordeaux | Logo · « Votre projet commence ici. » · DEMANDEZ VOTRE DEVIS · « Abonnez-vous pour le prochain chantier » · @domova.btp | — |
 
 - **Accroche** : « Ce comptoir ? C'était ça. »
 - **Musique** : rythmique 120 BPM avec montée et drop au moment de la révélation (composition originale). 👉 Pour plus de portée, remplacez-la par un son tendance dans TikTok (même tempo, drop autour de 6 s).
 
 **TikTok**
-> Attends le slider 👀 De l'ossature métal au comptoir bois + LED. Vous auriez deviné ? 👇
+> Attends le slider 👀 De l'ossature métal au comptoir bois + LED. Vous auriez deviné ? 👇 Abonne-toi @domova.btp pour le prochain chantier.
 > #avantapres #transformation #renovation #chantier #comptoir #amenagement #satisfying #btp #artisan #domova #pourtoi
 
 **Instagram (Reels)**
 > Ce comptoir ? C'était une ossature métallique. 🔩➡️✨
 > Glissez jusqu'à la fin pour l'avant/après.
-> 📩 Un projet ? Demandez votre devis en MP.
+> 📩 Un projet ? Demandez votre devis en MP ou sur WhatsApp @domova.btp
 > #domova #avantapres #renovation #transformation #comptoirsurmesure #amenagementinterieur #eclairageled #tasseauxbois #reelsfrance #artisan
 
 ---
@@ -75,7 +75,7 @@
 | 18–20,6 s | Détail LED | « Éclairage LED intégré » | Fondu zoomé |
 | 20,6–23,2 s | Détail arrondi | « Habillage bois arrondi » | Fondu zoomé |
 | 23,2–25,5 s | Étagères | « Étagères et moulures » | Fondu crème |
-| 25,5–30 s | Écran final crème | Logo · « Vous avez un projet ? Confiez-le à DOMOVA. » · DEMANDEZ VOTRE DEVIS | — |
+| 25,5–30 s | Écran final crème | Logo · « Vous avez un projet ? Confiez-le à DOMOVA. » · DEMANDEZ VOTRE DEVIS · @domova.btp | — |
 
 - **Accroche** : « Un accueil qui marque les esprits. »
 - **Conclusion** : « Vous avez un projet ? Confiez-le à DOMOVA. »
@@ -86,16 +86,16 @@
 > Pour ce projet, DOMOVA a réalisé un comptoir d'accueil entièrement sur mesure : ossature métallique, moulures murales, plan de travail, habillage bois arrondi, éclairage LED intégré et étagères.
 > Un seul interlocuteur, de la structure aux finitions.
 >
-> 👉 Demandez votre devis dès maintenant.
+> 👉 Demandez votre devis dès maintenant : @domova.btp sur Instagram, TikTok et WhatsApp.
 >
 > #domova #agencement #comptoirdaccueil #amenagementcommercial #localcommercial #renovation #surmesure #designinterieur #artisan #tousCorpsDEtat
 
 **TikTok**
-> Un comptoir d'accueil sur mesure, de l'ossature aux finitions LED. Votre projet est le prochain ? 📩 #domova #amenagement #comptoir #renovation #localcommercial #artisan #avantapres
+> Un comptoir d'accueil sur mesure, de l'ossature aux finitions LED. Votre projet est le prochain ? 📩 @domova.btp #domova #amenagement #comptoir #renovation #localcommercial #artisan #avantapres
 
 ---
 
 ## Appel à l'action (commun)
-« Vous avez un projet de rénovation ou d'aménagement ? Écrivez-nous en message privé pour recevoir votre devis. »
+« Vous avez un projet de rénovation ou d'aménagement ? Écrivez-nous sur Instagram, TikTok ou WhatsApp : **@domova.btp** — devis sur demande. »
 
-*À compléter dès confirmation : site `domova.fr` et compte `@domova.btp` dans les descriptions et l'écran final.*
+*Site `domova.fr` : à ajouter dès confirmation.*

@@ -399,7 +399,73 @@ def logo_layer(name, width):
     return out
 
 
-def endcard(bg="creme", lines=("De l'idée à la réalisation.",), cta="DEMANDEZ VOTRE DEVIS", extra=None):
+SOCIAL_HANDLE = "@domova.btp"  # confirmé : WhatsApp, Instagram, TikTok
+
+
+@lru_cache(maxsize=8)
+def socials_layer(color="#4A1420", handle=SOCIAL_HANDLE, icon=46):
+    """Rangée d'icônes monochromes (Instagram, TikTok, WhatsApp) + identifiant, en RGBA prémultiplié."""
+    k = 4  # sur-échantillonnage pour des traits nets
+    s = icon * k
+    lw = int(3.4 * k)
+    gap = int(22 * k)
+    font = ImageFont.truetype(str(FONTS / "Jost-Medium.ttf"), 38 * k)
+    tw = int(font.getlength(handle) + 0.04 * 38 * k * len(handle))
+    Wd = 3 * s + 2 * gap + int(30 * k) + tw
+    Hd = int(s * 1.3)
+    m = Image.new("L", (Wd, Hd), 0)
+    d = ImageDraw.Draw(m)
+    y0 = (Hd - s) // 2
+    # Instagram : carré arrondi + objectif + point
+    x = 0
+    d.rounded_rectangle([x + lw, y0 + lw, x + s - lw, y0 + s - lw], radius=int(s * 0.28), outline=255, width=lw)
+    r = s * 0.22
+    d.ellipse([x + s / 2 - r, y0 + s / 2 - r, x + s / 2 + r, y0 + s / 2 + r], outline=255, width=lw)
+    d.ellipse([x + s * 0.72, y0 + s * 0.2, x + s * 0.8, y0 + s * 0.28], fill=255)
+    # TikTok : note stylisée (tige, crochet, rond)
+    x = s + gap
+    cx, cy, rr = x + s * 0.36, y0 + s * 0.72, s * 0.17
+    d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=255, width=lw)
+    stem = cx + rr - lw / 2
+    d.line([(stem, cy), (stem, y0 + s * 0.08)], fill=255, width=lw)
+    d.arc([stem - s * 0.02, y0 + s * 0.08 - s * 0.22, stem + s * 0.42, y0 + s * 0.08 + s * 0.22], 90, 180, fill=255, width=lw)
+    # WhatsApp : bulle ronde + queue + combiné
+    x = 2 * (s + gap)
+    d.ellipse([x + lw, y0 + lw, x + s - lw, y0 + s - lw], outline=255, width=lw)
+    d.polygon([(x + s * 0.10, y0 + s * 0.95), (x + s * 0.18, y0 + s * 0.66), (x + s * 0.36, y0 + s * 0.84)], fill=255)
+    d.arc([x + s * 0.30, y0 + s * 0.28, x + s * 0.72, y0 + s * 0.70], 100, 260, fill=255, width=int(lw * 1.5))
+    d.ellipse([x + s * 0.30, y0 + s * 0.28, x + s * 0.42, y0 + s * 0.40], fill=255)
+    d.ellipse([x + s * 0.58, y0 + s * 0.58, x + s * 0.70, y0 + s * 0.70], fill=255)
+    # identifiant
+    x = 3 * s + 2 * gap + int(30 * k)
+    sp = 0.04 * 38 * k
+    for ch in handle:
+        d.text((x, Hd / 2), ch, font=font, fill=255, anchor="lm")
+        x += font.getlength(ch) + sp
+    m = m.resize((Wd // k, Hd // k), Image.LANCZOS)
+    a = np.asarray(m, np.float32)[..., None] / 255
+    rgb = hexc(color)
+    return np.concatenate([rgb * a, a], axis=2).astype(np.float32)
+
+
+def ov_socials(t0, t1, y=1500, color="#FEF5E7"):
+    """Rappel @domova.btp sur une image (pastille noire translucide)."""
+    L = socials_layer(color, SOCIAL_HANDLE, 40)
+
+    def f(frame, t):
+        o, dy = anim_in_out(t, t0, t1)
+        if o <= 0:
+            return frame
+        h, w = L.shape[:2]
+        x0, yy = int(W / 2 - w / 2 - 28), int(y + dy - h / 2 - 10)
+        reg = frame[yy:yy + h + 20, x0:x0 + w + 56]
+        frame[yy:yy + h + 20, x0:x0 + w + 56] = reg * (1 - 0.55 * o) + NOIR * 0.55 * o
+        return paste(frame, L, W / 2, y + dy, o)
+    return f
+
+
+def endcard(bg="creme", lines=("De l'idée à la réalisation.",), cta="DEMANDEZ VOTRE DEVIS", extra=None,
+            socials=True):
     """Écran final DOMOVA animé (logo officiel non déformé, filet champagne, phrase, CTA)."""
     if bg == "creme":
         bgc, logo, txt, gold = CREME, "logo-vertical_bordeaux-sur-creme", "#4A1420", CHAMPAGNE_DARK
@@ -434,6 +500,10 @@ def endcard(bg="creme", lines=("De l'idée à la réalisation.",), cta="DEMANDEZ
         if extra:
             oo, dy = anim_in_out(t, 1.15, dur + 1)
             paste(f, text_layer(extra, 32, "Regular", txt, 0.06, 0), W / 2, y + 16 + dy, oo)
+            y += 60
+        if socials:
+            oo, dy = anim_in_out(t, 1.3, dur + 1)
+            paste(f, socials_layer(txt), W / 2, y + 60 + dy, oo)
         return f
     return render
 
