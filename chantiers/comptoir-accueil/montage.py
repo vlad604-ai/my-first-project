@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "brand"))
 
 import domova_audio as au  # noqa: E402
-from domova_fx import (CREME, Clip, Shot, FramedShot, WIN_TOP, WIN_BOT, Transition, W, H, cam, ease_io, ease_out, endcard, ov_chip,  # noqa: E402
+from domova_fx import (CREME, BORDEAUX, restore_decor, Clip, Shot, FramedShot, WIN_TOP, WIN_BOT, Transition, W, H, cam, ease_io, ease_out, endcard, ov_chip,  # noqa: E402
                        ov_grade, ov_label, ov_text, load_photo, render_timeline, shot_clip, tr_arch, tr_dip,
                        tr_dissolve_zoom, tr_flash, tr_slider, tr_whip, text_layer, paste, anim_in_out)
 
@@ -306,8 +306,9 @@ DF_CURVE = ((1000, 780, 1000), (980, 790, 940))
 DF_SHELF = ((1150, 470, 1000), (1170, 480, 940))
 DF_MOUL = ((800, 400, 1150), (810, 410, 1080))
 
-TXT_Y = 365                     # titres au-dessus de la photo
-LAB = dict(x=64, y=WIN_TOP - 46)  # étiquette juste au-dessus de la photo
+TXT_Y = 388                     # titres au-dessus de la photo (sous le logo)
+LAB = dict(x=150, y=WIN_TOP - 40, color="#AA8348", shadow=0)  # étiquette dorée au-dessus de la photo
+INK = dict(color="#1A1A1A", shadow=0)  # titres noirs sur fond blanc
 CHIP_Y = WIN_BOT + 90           # puces sous la photo
 
 
@@ -333,17 +334,17 @@ def slider_swipes_f():
 
     def render(t, dur):
         p = pos(t)
-        return tr_slider(s2.frame(0, 1), s3.frame(0, 1), p, handle=0.03 < p < 0.97)
+        return restore_decor(tr_slider(s2.frame(0, 1), s3.frame(0, 1), p, handle=0.03 < p < 0.97))
     return render
 
 
 def version_b2():
     D = 15.0
-    big = dict(size=84, weight="Medium", tracking=0.08, y=TXT_Y)
+    big = dict(size=84, weight="Medium", tracking=0.08, y=TXT_Y, **INK)
     hook = ov_text("CE COMPTOIR ?", 0.05, 1.0, **big)
     was = ov_text("C'ÉTAIT ÇA.", 1.05, 2.0, **big)
     lab1 = lab("AVANT", 1.0, 3.9)
-    det = ov_text("Sur mesure,\njusqu'au moindre détail.", 8.05, 9.95, y=TXT_Y, size=60)
+    det = ov_text("Sur mesure,\njusqu'au moindre détail.", 8.05, 9.95, y=TXT_Y, size=60, **INK)
     clips = [
         shot_clip(0.0, 1.15, F(IMG3, I3_FULL, I3_PUSH, kick=0.05), [hook]),
         shot_clip(1.0, 2.0, F(IMG1, I1_FULL, I1_PUSH, kick=0.06), [was, lab1]),
@@ -351,14 +352,14 @@ def version_b2():
         shot_clip(2.5, 3.0, F(IMG1, *I1_BACK_F, kick=0.06), [lab1]),
         shot_clip(3.0, 4.15, F(IMG1, I1_FULL, I1_PUSH, kick=0.05), [lab1]),
         shot_clip(3.85, 6.4, F(IMG2, I2_FULL, A2F), [lab("PENDANT", 4.15, 5.55),
-                  ov_text("MOULURES.\nPLAN DE TRAVAIL.", 4.2, 5.55, y=TXT_Y, size=64, weight="Medium", tracking=0.06)]),
+                  ov_text("MOULURES.\nPLAN DE TRAVAIL.", 4.2, 5.55, y=TXT_Y, size=64, weight="Medium", tracking=0.06, **INK)]),
         shot_clip(5.6, 8.0, F(IMG3, A3F, I3_PUSH), [lab("APRÈS", 6.4, 7.95), ov_text("LE RÉSULTAT.", 6.45, 7.95, **big)]),
         shot_clip(8.0, 8.5, F(IMG3, *DF_LED, kick=0.06), [det]),
         shot_clip(8.5, 9.0, F(IMG3, *DF_CURVE, kick=0.06), [det]),
         shot_clip(9.0, 9.5, F(IMG3, *DF_SHELF, kick=0.06), [det]),
         shot_clip(9.5, 10.0, F(IMG3, *DF_MOUL, kick=0.06), [det]),
-        Clip(10.0, 12.65, slider_swipes_f(), [lab("APRÈS", 11.5, 12.6),
-             ov_text("AVANT  ·  APRÈS", 10.05, 12.6, y=TXT_Y, size=70, weight="Medium", tracking=0.1)]),
+        Clip(10.0, 12.65, slider_swipes_f(), framed=True, overlays=[lab("APRÈS", 11.5, 12.6),
+             ov_text("AVANT  ·  APRÈS", 10.05, 12.6, y=TXT_Y, size=70, weight="Medium", tracking=0.1, **INK)]),
         Clip(12.5, D, endcard("bordeaux", ("Votre projet commence ici.",), "DEMANDEZ VOTRE DEVIS",
                               "Abonnez-vous pour le prochain chantier")),
     ]
@@ -371,15 +372,15 @@ def version_c2():
     D = 30.0
     clips = [
         shot_clip(0.0, 4.0, F(IMG3, I3_FULL, I3_PUSH), [lab("RÉALISATION DOMOVA", 0.3, 3.5),
-                  ov_text("Un accueil qui\nmarque les esprits.", 0.4, 3.5, y=TXT_Y)]),
-        shot_clip(3.6, 9.2, F(IMG1, I1_FULL, I1_PUSH), [lab("AVANT", 4.2, 8.6), ov_chip("Ossature métallique", 4.7, 8.5, y=CHIP_Y)]),
+                  ov_text("Un accueil qui\nmarque les esprits.", 0.4, 3.5, y=TXT_Y, **INK)]),
+        shot_clip(3.6, 9.2, F(IMG1, I1_FULL, I1_PUSH), [lab("AVANT", 4.2, 8.6), ov_chip("Ossature métallique", 4.7, 8.5, y=CHIP_Y, bg=BORDEAUX, alpha=0.96)]),
         shot_clip(8.6, 15.0, F(IMG2, I2_FULL, A2F), [lab("PENDANT", 9.4, 13.3),
-                  ov_chip("Moulures murales", 9.7, 11.6, y=CHIP_Y), ov_chip("Plan de travail", 11.8, 13.3, y=CHIP_Y)]),
+                  ov_chip("Moulures murales", 9.7, 11.6, y=CHIP_Y, bg=BORDEAUX, alpha=0.96), ov_chip("Plan de travail", 11.8, 13.3, y=CHIP_Y, bg=BORDEAUX, alpha=0.96)]),
         shot_clip(13.4, 18.3, F(IMG3, A3F, I3_PUSH), [lab("APRÈS", 15.0, 17.7),
-                  ov_chip("Comptoir d'accueil sur mesure", 15.2, 17.7, y=CHIP_Y)]),
-        shot_clip(17.8, 20.9, F(IMG3, *DF_LED), [ov_chip("Éclairage LED intégré", 18.3, 20.3, y=CHIP_Y)]),
-        shot_clip(20.4, 23.5, F(IMG3, *DF_CURVE), [ov_chip("Habillage bois arrondi", 20.9, 22.9, y=CHIP_Y)]),
-        shot_clip(23.0, 25.8, F(IMG3, *DF_SHELF), [ov_chip("Étagères et moulures", 23.5, 25.1, y=CHIP_Y)]),
+                  ov_chip("Comptoir d'accueil sur mesure", 15.2, 17.7, y=CHIP_Y, bg=BORDEAUX, alpha=0.96)]),
+        shot_clip(17.8, 20.9, F(IMG3, *DF_LED), [ov_chip("Éclairage LED intégré", 18.3, 20.3, y=CHIP_Y, bg=BORDEAUX, alpha=0.96)]),
+        shot_clip(20.4, 23.5, F(IMG3, *DF_CURVE), [ov_chip("Habillage bois arrondi", 20.9, 22.9, y=CHIP_Y, bg=BORDEAUX, alpha=0.96)]),
+        shot_clip(23.0, 25.8, F(IMG3, *DF_SHELF), [ov_chip("Étagères et moulures", 23.5, 25.1, y=CHIP_Y, bg=BORDEAUX, alpha=0.96)]),
         Clip(25.2, D, endcard("creme", ("Vous avez un projet ?", "Confiez-le à DOMOVA."), "DEMANDEZ VOTRE DEVIS")),
     ]
     trs = [Transition(3.6, 4.0, tr_whip), Transition(8.6, 9.2, tr_dissolve_zoom), Transition(13.4, 15.0, tr_arch),

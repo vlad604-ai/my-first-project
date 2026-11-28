@@ -53,7 +53,8 @@ Sur vidéo de chantier : version **blanche** ou **crème/or**, avec une ombre tr
 
 ## Cadrage et son (retours client)
 
-- **Photos entières par défaut** : les photos de chantier sont en grand angle, il faut tout voir. Mise en page « fenêtre » : la photo occupe toute la largeur (1080 × 810 pour du 4:3), centrée, sur un fond flou et assombri de la même photo, avec un filet champagne en haut et en bas. Titres et étiquettes au-dessus de la photo, puces de savoir-faire en dessous. Zooms de détail modérés uniquement.
+- **Photos entières par défaut** : les photos de chantier sont en grand angle, il faut tout voir. Mise en page « fenêtre » : la photo occupe toute la largeur (1080 × 810 pour du 4:3), centrée, avec un filet champagne en haut et en bas. Zooms de détail modérés uniquement.
+- **Décor DOMOVA autour de la photo (validé)** : fond blanc chaud `#FCFAF7` ; grande arche au double filet champagne (proportions du logo) qui encadre l'écran, avec sa ligne de base ; logo horizontal bordeaux en haut dans l'arche ; titres en noir sous le logo ; étiquette AVANT / PENDANT / APRÈS en doré juste au-dessus de la photo ; puces de savoir-faire bordeaux sous la photo ; rangée Instagram · TikTok · WhatsApp @domova.btp et baseline « CONSTRUCTION · RÉNOVATION · AMÉNAGEMENT » en bas. Le décor reste fixe : seules les photos bougent et les transitions restent dans la fenêtre photo (`framed_decor()` dans `brand/domova_fx.py`).
 - **Pas de musique** : export avec une piste muette, la musique est ajoutée par DOMOVA dans l'application. Pas d'effets sonores sauf demande.
 - **Formats préférés** : TikTok rythmé (15 s) et publicité commerciale (30 s).
 

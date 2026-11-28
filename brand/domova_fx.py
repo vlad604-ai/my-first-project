@@ -144,7 +144,45 @@ def cam_window(img, cx, cy, w):
     return cv2.warpAffine(img, M, (WIN_W, WIN_H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
-_BG_CACHE = {}
+DECOR_WHITE = hexc("#FCFAF7")
+
+
+@lru_cache(maxsize=2)
+def framed_decor():
+    """Décor DOMOVA autour de la photo : fond blanc chaud, grande arche au trait champagne
+    (proportions du logo) qui encadre la vidéo, logo en haut, baseline en bas."""
+    f = np.empty((H, W, 3), np.float32)
+    f[:] = DECOR_WHITE
+    # grande arche (double filet comme le logo) + ligne de base
+    r, cx = 452, W / 2
+    yc, yb = 590, 1722
+    d_top = np.sqrt((XX - cx) ** 2 + (YY - yc) ** 2) - r
+    d_body = np.abs(XX - cx) - r
+    sd = np.where(YY < yc, d_top, d_body)
+    sd = np.where(YY > yb, 1e3, sd)
+    outer = np.clip(1.6 - np.abs(sd), 0, 1)
+    inner = np.clip(0.9 - np.abs(sd + 13), 0, 1)
+    base = ((np.abs(YY - yb - 2) < 1.6) & (np.abs(XX - cx) < r + 60)).astype(np.float32)
+    lines = np.maximum(np.maximum(outer * 0.55, inner * 0.38), base * 0.55)[..., None]
+    f = f * (1 - lines) + CHAMPAGNE_DARK * lines
+    # logo officiel (homothétique) en haut, dans l'arche
+    paste(f, logo_layer("logo-horizontal_bordeaux-sur-creme", 330), W / 2, 250)
+    # baseline en bas, au-dessus de la ligne de base de l'arche
+    paste(f, text_layer("CONSTRUCTION  ·  RÉNOVATION  ·  AMÉNAGEMENT", 22, "Medium", "#AA8348", 0.28, 0), W / 2, yb - 52)
+    # rappel réseaux (Instagram · TikTok · WhatsApp)
+    paste(f, socials_layer("#4A1420", SOCIAL_HANDLE, 34), W / 2, yb - 128)
+    return f
+
+
+def restore_decor(f):
+    """Remet le décor hors de la fenêtre photo (les transitions ne touchent que la photo) + filets champagne."""
+    d = framed_decor()
+    f[:WIN_TOP] = d[:WIN_TOP]
+    f[WIN_BOT:] = d[WIN_BOT:]
+    for y in (WIN_TOP, WIN_BOT - 2):
+        f[y:y + 2] = lerp(f[y:y + 2], CHAMPAGNE_DARK, 0.8)
+    return f
+
 
 
 @dataclass
@@ -160,19 +198,13 @@ class FramedShot:
     hairline: bool = True
 
     def frame(self, t, dur):
-        key = id(self.img)
-        if key not in _BG_CACHE:
-            _BG_CACHE[key] = framed_background(self.img)
-        f = _BG_CACHE[key].copy()
+        f = framed_decor().copy()
         p = self.ease(t / dur if dur > 0 else 1)
         cx, cy, w = (lerp(a, b, p) for a, b in zip(self.k0, self.k1))
         if self.kick:
             w *= 1 - self.kick * (1 - ease_out(t / self.kick_dur))
         f[WIN_TOP:WIN_BOT] = cam_window(self.img, cx, cy, w)
-        if self.hairline:
-            for y in (WIN_TOP, WIN_BOT - 2):
-                f[y:y + 2] = lerp(f[y:y + 2], CHAMPAGNE, 0.75)
-        return f
+        return restore_decor(f)
 
 
 @dataclass
@@ -181,6 +213,7 @@ class Clip:
     end: float
     render: Callable  # render(t_local, dur) -> frame
     overlays: list = field(default_factory=list)  # callables(frame, t_global) -> frame
+    framed: bool = False
 
     @property
     def dur(self):
@@ -188,7 +221,7 @@ class Clip:
 
 
 def shot_clip(start, end, shot: Shot, overlays=()):
-    return Clip(start, end, shot.frame, list(overlays))
+    return Clip(start, end, shot.frame, list(overlays), framed=isinstance(shot, FramedShot))
 
 
 # ---------------------------------------------------------------- transitions
@@ -386,8 +419,8 @@ def anim_in_out(t, t0, t1, fin=0.45, fout=0.30):
     return pin * pout, (1 - pin) * 14
 
 
-def ov_text(text, t0, t1, y=420, size=66, weight="Regular", color="#FEF5E7", tracking=0.0, x=W / 2):
-    layer = text_layer(text, size, weight, color, tracking)
+def ov_text(text, t0, t1, y=420, size=66, weight="Regular", color="#FEF5E7", tracking=0.0, x=W / 2, shadow=0.8):
+    layer = text_layer(text, size, weight, color, tracking, shadow)
 
     def f(frame, t):
         o, dy = anim_in_out(t, t0, t1)
@@ -395,9 +428,9 @@ def ov_text(text, t0, t1, y=420, size=66, weight="Regular", color="#FEF5E7", tra
     return f
 
 
-def ov_label(word, t0, t1, x=90, y=268):
+def ov_label(word, t0, t1, x=90, y=268, color="#FEF5E7", shadow=0.6):
     """Étiquette AVANT / PENDANT / APRÈS : point champagne + capitales espacées."""
-    layer = text_layer(word, 30, "Medium", "#FEF5E7", 0.32, 0.6)
+    layer = text_layer(word, 30, "Medium", color, 0.32, shadow)
 
     def f(frame, t):
         o, dy = anim_in_out(t, t0, t1)
@@ -414,7 +447,7 @@ def ov_label(word, t0, t1, x=90, y=268):
     return f
 
 
-def ov_chip(text, t0, t1, y=1380, size=46):
+def ov_chip(text, t0, t1, y=1380, size=46, bg=None, alpha=0.62):
     """Puce savoir-faire (version commerciale) : fond noir translucide, barre champagne à gauche."""
     tl = text_layer(text, size, "Medium", "#FEF5E7", 0.04, 0)
     pad = int(size * 0.8)
@@ -430,7 +463,8 @@ def ov_chip(text, t0, t1, y=1380, size=46):
         yy = int(y + dy - bh / 2)
         reveal = int(bw * p)
         reg = frame[yy:yy + bh, x0:x0 + reveal]
-        frame[yy:yy + bh, x0:x0 + reveal] = reg * (1 - 0.62 * o) + NOIR * 0.62 * o
+        bgc = NOIR if bg is None else bg
+        frame[yy:yy + bh, x0:x0 + reveal] = reg * (1 - alpha * o) + bgc * alpha * o
         bar = frame[yy:yy + bh, x0:x0 + 6]
         frame[yy:yy + bh, x0:x0 + 6] = bar * (1 - o) + CHAMPAGNE * o
         paste(frame, tl, x0 + 40 + tw / 2 + 3, yy + bh / 2 + 1, o * p)
@@ -595,6 +629,8 @@ def render_timeline(clips, transitions, duration, out_path, audio_path=None, pre
             fa, fb = rc(a), rc(b)
             p = (t - tr.start) / tr.dur
             f = tr.fn(fa, fb, p)
+            if a.framed and b.framed:
+                f = restore_decor(f)
             f = with_ov(a, f) if p < 0.5 else with_ov(b, f)
             return f
         c = active[-1]
