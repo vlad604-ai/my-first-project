@@ -21,7 +21,7 @@ render() { # composition fichier
   ffmpeg -y -loglevel error -i "out/$name.raw.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 \
     -c:a aac -b:a 320k -movflags +faststart "out/$name.mp4"
   # variante sans musique (piste audio seule re-rendue, puis remplacée)
-  npx remotion render src/index.ts "$comp" "out/$name.nomusic.wav" --codec=wav --props='{"music":false}' --log=error
+  npx remotion render src/index.ts "$comp" "out/$name.nomusic.wav" --codec=wav --props='{"music":false}' --timeout=120000 --log=error
   ffmpeg -y -loglevel error -i "out/$name.mp4" -i "out/$name.nomusic.wav" -map 0:v -map 1:a -c:v copy \
     -af loudnorm=I=-16:TP=-1.5 -ar 48000 -c:a aac -b:a 320k -movflags +faststart "out/${name}_sans_musique.mp4"
   rm -f "out/$name.raw.mp4" "out/$name.nomusic.wav"
@@ -32,8 +32,8 @@ render Landscape30 honda_cb1000r_landscape_30s
 render Vertical15 honda_cb1000r_vertical_15s
 
 if [[ "$ONLY" == "all" || "$ONLY" == "thumbs" ]]; then
-  npx remotion still src/index.ts ThumbnailVertical out/honda_cb1000r_miniature_1080x1920.png --log=error
-  npx remotion still src/index.ts ThumbnailLandscape out/honda_cb1000r_miniature_1920x1080.png --log=error
+  npx remotion still src/index.ts ThumbnailVertical out/honda_cb1000r_miniature_1080x1920.png --frame=95 --log=error
+  npx remotion still src/index.ts ThumbnailLandscape out/honda_cb1000r_miniature_1920x1080.png --frame=95 --log=error
   ffmpeg -y -loglevel error -i out/honda_cb1000r_miniature_1080x1920.png -q:v 2 out/honda_cb1000r_miniature_1080x1920.jpg
   ffmpeg -y -loglevel error -i out/honda_cb1000r_miniature_1920x1080.png -q:v 2 out/honda_cb1000r_miniature_1920x1080.jpg
 fi

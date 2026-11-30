@@ -12,7 +12,7 @@ import {COLORS, FONT} from '../theme';
  *  lightAt : frame de l'impact (fin de la coupure musicale) où la moto s'illumine. */
 export const S7Final: React.FC<{dur: number; lightAt: number; taglineAt: number; still?: boolean}> = ({dur, lightAt, taglineAt, still = false}) => {
   const frame = useCurrentFrame();
-  const f = still ? dur - 30 : frame;
+  const f = frame;
   const {W, H, V, u, pad} = useLayout();
   const c = CONFIG;
   const lit = lerp(f, lightAt - 2, lightAt + 6, 0, 1, easeOut);

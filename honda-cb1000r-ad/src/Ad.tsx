@@ -127,6 +127,5 @@ export const Ad15: React.FC<AdProps> = ({music = CONFIG.audio.music}) => {
 };
 
 /* ------------------------------------------------------------- miniature */
-export const Thumbnail: React.FC = () => (
-  <S7Final dur={120} lightAt={0} taglineAt={0} still />
-);
+/** Miniature : plan final entièrement révélé (rendu à l'image 95, voir tools/render_all.sh) */
+export const Thumbnail: React.FC = () => <S7Final dur={120} lightAt={27} taglineAt={30} still />;
