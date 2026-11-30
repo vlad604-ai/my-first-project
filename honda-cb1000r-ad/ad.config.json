@@ -1,0 +1,60 @@
+{
+  "_comment": "Fichier de configuration de la publicité. Modifiez les valeurs puis relancez le rendu (npm run render:all). Une valeur null = élément masqué à l'écran. Dans les textes, \\n force un retour à la ligne.",
+
+  "vehicle": {
+    "brand": "HONDA",
+    "model": "CB1000R",
+    "variant": "SPECIAL",
+    "year": 2009,
+    "color": "Verte"
+  },
+
+  "verifiedSpecs": {
+    "_comment": "Caractéristiques propres au modèle, affichées dans la vidéo.",
+    "displacement": "998 CM³",
+    "engine": "4 CYLINDRES EN LIGNE",
+    "lineage": "ADN FIREBLADE",
+    "gearbox": "6 RAPPORTS",
+    "swingarm": "MONOBRAS ARRIÈRE",
+    "power": null,
+    "torque": null,
+    "_power_help": "NON AFFICHÉE tant que null. Vérifiez sur la carte grise (case P.2, en kW) : 92 kW = 125 ch (version libre) ; 78 kW = 106 ch (version française bridée). Exemple : \"125 CH\". Couple d'origine version libre : \"99 NM\"."
+  },
+
+  "sale": {
+    "_comment": "Données de l'exemplaire. null = non affiché. Ne rien inventer.",
+    "price": null,
+    "mileage": null,
+    "location": null,
+    "_examples": "price: \"6 490 €\" | mileage: \"38 000 KM\" | location: \"LYON\""
+  },
+
+  "seller": {
+    "cta": "CONTACTEZ-MOI EN MESSAGE PRIVÉ",
+    "contact": null,
+    "_contact_example": "\"@mon_compte\" ou \"06 00 00 00 00\" (affiché sous le CTA si renseigné)"
+  },
+
+  "copy": {
+    "hook": "CERTAINES MACHINES NE VIEILLISSENT PAS.",
+    "dynamic": ["LA PUISSANCE.", "LA PRÉCISION.", "LES SENSATIONS."],
+    "character": "UN ROADSTER\nDE CARACTÈRE",
+    "timeA": "LE TEMPS PASSE.",
+    "timeB": "LE CARACTÈRE\nRESTE.",
+    "forSale": "DISPONIBLE À LA VENTE",
+    "tagline": "À vous de prendre le guidon."
+  },
+
+  "disclaimer": {
+    "show": true,
+    "text": "Photos d'illustration du modèle — couleur et équipements non représentatifs de l'exemplaire vendu. Photos : David Dawson, Reg Mckenna (CC BY 2.0), Addvisor (CC BY-SA) via Wikimedia Commons."
+  },
+
+  "audio": {
+    "music": true,
+    "musicVolume": 0.55,
+    "musicVolumeUnderVoice": 0.28,
+    "sfxVolume": 0.85,
+    "voiceVolume": 1.0
+  }
+}

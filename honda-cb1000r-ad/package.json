@@ -1,0 +1,30 @@
+{
+  "name": "honda-cb1000r-ad",
+  "version": "1.0.0",
+  "description": "Publicité vidéo Honda CB1000R Special 2009 (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:all": "bash tools/render_all.sh",
+    "render:v30": "bash tools/render_all.sh Vertical30",
+    "render:l30": "bash tools/render_all.sh Landscape30",
+    "render:v15": "bash tools/render_all.sh Vertical15",
+    "render:thumbs": "bash tools/render_all.sh thumbs",
+    "audio": "python3 tools/make_audio.py",
+    "voice": "python3 tools/make_voiceover.py",
+    "images": "python3 tools/prepare_images.py",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@fontsource/barlow": "5.1.0",
+    "@fontsource/barlow-condensed": "5.1.0",
+    "@remotion/cli": "4.0.380",
+    "@remotion/fonts": "4.0.380",
+    "@remotion/renderer": "4.0.380",
+    "@types/react": "18.3.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.380",
+    "typescript": "5.6.3"
+  },
+  "private": true
+}

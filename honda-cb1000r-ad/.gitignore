@@ -1,0 +1,6 @@
+node_modules/
+scratch/
+out/*.raw.mp4
+out/*.wav
+.DS_Store
+models/*.onnx
