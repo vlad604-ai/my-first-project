@@ -8,7 +8,7 @@ import {S6Hero} from './scenes/S6Hero';
 import {S7Final} from './scenes/S7Final';
 import {CONFIG, FPS, VO_DUR} from './config';
 
-export type AdProps = {music?: boolean};
+export type AdProps = {music?: boolean; silent?: boolean};
 
 type Cue = {id: string; at: number}; // at en secondes
 
@@ -59,7 +59,7 @@ export const AD30_CUES: Cue[] = [
   {id: 'vo08', at: 27.0},
 ];
 
-export const Ad30: React.FC<AdProps> = ({music = CONFIG.audio.music}) => {
+export const Ad30: React.FC<AdProps> = ({music = CONFIG.audio.music, silent = false}) => {
   const s = CONFIG.verifiedSpecs;
   const sec = (x: number) => Math.round(x * FPS);
   return (
@@ -89,7 +89,7 @@ export const Ad30: React.FC<AdProps> = ({music = CONFIG.audio.music}) => {
       <Sequence from={sec(26)} durationInFrames={sec(4)} name="S7 Final">
         <S7Final dur={sec(4)} lightAt={sec(26.9 - 26)} taglineAt={sec(27.0 - 26)} />
       </Sequence>
-      <Soundtrack cues={AD30_CUES} musicFile="music_30.wav" sfxFile="sfx_30.wav" music={music} total={sec(30)} />
+      {silent ? null : <Soundtrack cues={AD30_CUES} musicFile="music_30.wav" sfxFile="sfx_30.wav" music={music} total={sec(30)} />}
     </AbsoluteFill>
   );
 };
