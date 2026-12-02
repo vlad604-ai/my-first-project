@@ -7,7 +7,7 @@
 La vidéo raconte exactement ça, avec sa propre voix, à la première personne, comme dans ses légendes Instagram.
 
 ## Les deux vidéos
-| | Reel principal (27 s) | Variante (15 s) |
+| | Reel principal (22 s) | Variante (15 s) |
 |---|---|---|
 | Rôle | Faire connaître le lieu et l'histoire, donner envie de venir | Vidéo courte, faite pour être enregistrée et partagée |
 | Accroche | Des morilles dans une main : « Il suffit parfois de 3 beaux ingrédients. » | Un énorme « 3 » rouge sur le tofu qui mijote : « 3 plats à goûter chez Kaï » |
@@ -17,7 +17,7 @@ Avec deux vidéos de styles différents, on voit vite lequel marche le mieux sur
 
 ## Pourquoi ça peut faire des vues
 - **Accroche dès la première seconde** : un produit noble en gros plan et une phrase qui intrigue. On veut savoir ce qu'il va en faire.
-- **Coupes rapides** : un plan toutes les 1,4 à 2 secondes. L'œil n'a jamais le temps de s'ennuyer.
+- **Coupes rapides** : un plan toutes les 1,1 à 1,6 seconde. L'œil n'a jamais le temps de s'ennuyer.
 - **Mouvement permanent** : zooms et glissements lents sur chaque photo (effet Ken Burns), petits « punchs » à chaque coupe, tirages photo qui tombent et s'empilent comme sur une table.
 - **Textes courts qui se lisent sans le son** : beaucoup de gens regardent les Reels sans le son. Les phrases font 3 à 6 mots, tapées à la machine ou glissées sur des étiquettes.
 - **Prix affichés** (6 € les 3 raviolis, bento à 12,90 €) : c'est ce qui fait **enregistrer** une vidéo, le signal que l'algorithme valorise le plus.
@@ -39,7 +39,7 @@ Avec deux vidéos de styles différents, on voit vite lequel marche le mieux sur
 - **Rassurer** : on montre les gestes et le fait maison. On ne les affirme pas, on les prouve en image.
 
 ## Ce qu'on livre
-1. `kai-reel-v1.mp4` : Reel principal de 27 s, 1080 × 1920, H.264
+1. `kai-reel-v1.mp4` : Reel principal de 22 s, 1080 × 1920, H.264
 2. `kai-reel-15s.mp4` : variante de 15 s
 3. `kai-reel-cover.jpg` : couverture, lisible aussi dans la grille du profil (zone centrale en 3:4)
 4. `legende.txt` : légendes prêtes à poster, hashtags locaux, meilleurs horaires, mode d'emploi pour publier

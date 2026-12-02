@@ -28,7 +28,7 @@ JOBS = {
     "mapo_ingredients": dict(erase=[BADGE_TR, MUTE_BR]),
     "mapo_wok": dict(erase=[BADGE_TR, MUTE_BR]),
     "mapo_flatlay": dict(erase=[BADGE_TR], crop=(0, 0, 1206, 1300)),   # retire « Mapo Dofu » magenta
-    "canard_laque": dict(erase=[(318, 16, 384, 82)]),
+    "canard_laque": dict(erase=[(318, 16, 384, 82)], crop=(0, 0, 394, 425)),   # retire la légende incrustée
     "poulet_grille": dict(crop=(0, 0, 1206, 1430)),                     # retire la légende magenta
     "nouilles_froides": dict(erase=[BADGE_TR]),
     "cold_brew_tea": dict(erase=[(315, 16, 382, 80)]),

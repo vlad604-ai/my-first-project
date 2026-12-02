@@ -34,11 +34,25 @@ PAPER = (250, 247, 238)
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 70, W - 140, 260, 1480
 
 
+TEXT_SCALE = 1.25   # tous les textes +25 %
+SPEED = 1.25        # plans 25 % plus rapides (l'écran de fin garde sa durée)
+
+
 def font(kind, size):
+    size = round(size * TEXT_SCALE)
     f = {"jost8": "jost-latin-800-normal.woff", "jost7": "jost-latin-700-normal.woff",
          "jost5": "jost-latin-500-normal.woff", "mono": "courier-prime-latin-400-normal.woff",
          "monob": "courier-prime-latin-700-normal.woff"}[kind]
     return ImageFont.truetype(os.path.join(FONTS, f), size)
+
+
+def fit_font(kind, size, text, max_w, pad=44):
+    """Réduit la taille si le texte dépasse la largeur disponible."""
+    f = font(kind, size)
+    while f.getlength(text) + pad > max_w and size > 20:
+        size -= 2
+        f = font(kind, size)
+    return f
 
 
 # ---------- easing ----------
@@ -174,9 +188,16 @@ class Title:
     """Lignes Jost ExtraBold sur bandeaux, apparition en glissé vers le haut, décalées."""
 
     def __init__(self, lines, y, t0=0.12, size=86, x=SAFE_L, center=False, stagger=0.12, kind="jost8"):
-        self.f = font(kind, size)
-        self.lines = [tape_line(l if isinstance(l, list) else [(l, BROWN)], self.f) for l in lines]
+        segs = [l if isinstance(l, list) else [(l, BROWN)] for l in lines]
+        max_w = (W - 120) if center else (SAFE_R - x)
+        longest = max(("".join(t for t, _ in sg) for sg in segs), key=len)
+        widest = max(segs, key=lambda sg: font(kind, size).getlength("".join(t for t, _ in sg)))
+        self.f = fit_font(kind, size, "".join(t for t, _ in widest), max_w)
+        self.lines = [tape_line(sg, self.f) for sg in segs]
         self.y, self.t0, self.x, self.center, self.stagger = y, t0, x, center, stagger
+
+    def height(self):
+        return sum(im.height + 10 for im in self.lines) - 10
 
     def draw(self, fr, t):
         y = self.y
@@ -192,9 +213,14 @@ class Typer:
     """Texte machine à écrire (Courier Prime) qui se tape, avec curseur."""
 
     def __init__(self, text, y, t0=0.1, size=50, x=SAFE_L, cps=30, center=False, color=BROWN, bold=True):
-        self.f = font("monob" if bold else "mono", size)
+        max_w = (W - 120) if center else (SAFE_R - x)
+        self.f = fit_font("monob" if bold else "mono", size, text + " ", max_w)
         self.text, self.y, self.t0, self.x, self.cps, self.center, self.color = text, y, t0, x, cps, center, color
         self.full_w = tape_line([(text, color)], self.f).width
+
+    def height(self):
+        a, d = self.f.getmetrics()
+        return a + d + 20
 
     def draw(self, fr, t):
         if t < self.t0:
@@ -210,14 +236,14 @@ class Typer:
         if cur != " ":
             asc, desc = self.f.getmetrics()
             cx = x + 22 + self.f.getlength(shown) + 4
-            ImageDraw.Draw(fr).rectangle((cx, self.y + 14, cx + 6, self.y + 10 + asc + desc - 4), fill=RED + (255,))
+            ImageDraw.Draw(fr).rectangle((cx, self.y + 14, cx + 7, self.y + 10 + asc + desc - 4), fill=RED + (255,))
 
 
 class Chip:
     """Étiquette rouge Kaï (nom du plat) qui « pop »."""
 
     def __init__(self, text, y, t0=0.15, size=70, x=SAFE_L, center=False, fill=RED, color=CREAM, sub=None):
-        f = font("jost8", size)
+        f = fit_font("jost8", size, text, (W - 120) if center else (SAFE_R - x), pad=70)
         asc, desc = f.getmetrics()
         tw = f.getlength(text)
         im = Image.new("RGBA", (int(tw + 64), asc + desc + 30), (0, 0, 0, 0))
@@ -226,6 +252,14 @@ class Chip:
         d.text((32, 13), text, font=f, fill=color)
         self.im, self.y, self.t0, self.x, self.center = im, y, t0, x, center
         self.sub = Typer(sub, y + im.height + 14, t0=t0 + 0.25, size=42, x=x, center=center) if sub else None
+
+    def height(self):
+        return self.im.height + (14 + self.sub.height() if self.sub else 0)
+
+    def set_y(self, y):
+        self.y = y
+        if self.sub:
+            self.sub.y = y + self.im.height + 14
 
     def draw(self, fr, t):
         p = (t - self.t0) / 0.38
@@ -256,6 +290,39 @@ class BigNum:
         paste_alpha(fr, self.im, self.cx, self.cy, alpha=clamp(p * 2.5), scale=s, anchor="c")
 
 
+class Stack:
+    """Empile des éléments texte à partir de y ; remonte le tout s'il dépasse la zone sûre."""
+
+    def __init__(self, items, y, gap=10):
+        self.items, self.gap = items, gap
+        h = sum(it.height() for it in items) + gap * (len(items) - 1)
+        y = min(y, SAFE_B - h)
+        for it in items:
+            set_y(it, y)
+            y += it.height() + gap
+
+    def height(self):
+        return sum(it.height() for it in self.items) + self.gap * (len(self.items) - 1)
+
+    def draw(self, fr, t):
+        for it in self.items:
+            it.draw(fr, t)
+
+
+def set_y(it, y):
+    if hasattr(it, "set_y"):
+        it.set_y(y)
+    else:
+        it.y = y
+
+
+def keep_safe(it):
+    if isinstance(it, Stack) or not hasattr(it, "height"):
+        return
+    if it.y + it.height() > SAFE_B:
+        set_y(it, SAFE_B - it.height())
+
+
 # ---------- plans ----------
 class Shot:
     def __init__(self, dur, kind, img=None, z=(1.0, 1.1), c0=(0, 0), c1=(0, 0), texts=(), rot=0.0,
@@ -263,6 +330,8 @@ class Shot:
         self.dur, self.kind, self.img, self.z, self.c0, self.c1 = dur, kind, img, z, c0, c1
         self.texts, self.rot, self.stack, self.print_w = list(texts), rot, list(stack), print_w
         self.caption, self.top_logo = caption, top_logo
+        for it in self.texts:
+            keep_safe(it)
 
 
 CARD = (40, 300, 1000, 1250)  # x, y, w, h  (4:5)
@@ -349,22 +418,30 @@ def draw_shot(fr, shot, t, punch=True):
 class EndCard:
     def __init__(self, dur, lines_mode="full"):
         self.dur, self.kind, self.texts, self.mode = dur, "end", [], lines_mode
-        self.title = Title([[("Réserve ta table", BROWN)]], 935, t0=0.45, size=104, center=True)
-        self.addr1 = Typer("85 rue du Faubourg Saint-Denis", 1110, t0=0.8, size=44, center=True, cps=40)
-        self.addr2 = Typer("Paris 10e · 06 03 06 66 56", 1188, t0=1.35, size=44, center=True, cps=40)
-        self.hours = Typer("Mar–Dim · 11h30–15h · 18h30–23h", 1266, t0=1.8, size=40, center=True, cps=44, bold=False)
-        self.closed = Chip("Fermé le lundi", 1352, t0=2.25, size=52, center=True)
+        self.logo_h, self.logo_y = 430, 290
+        y = self.logo_y + self.logo_h + 30
+        self.title = Title([[("Réserve ta table", BROWN)]], y, t0=0.45, size=104, center=True)
+        self.line_y = y + self.title.height() + 8
+        y = self.line_y + 26
+        self.addr1 = Typer("85 rue du Faubourg Saint-Denis", y, t0=0.8, size=44, center=True, cps=44)
+        y += self.addr1.height() + 6
+        self.addr2 = Typer("Paris 10e · 06 03 06 66 56", y, t0=1.3, size=44, center=True, cps=44)
+        y += self.addr2.height() + 6
+        self.hours = Typer("Mar–Dim · 11h30–15h · 18h30–23h", y, t0=1.75, size=40, center=True, cps=48, bold=False)
+        y += self.hours.height() + 16
+        self.closed = Chip("Fermé le lundi", y, t0=2.2, size=52, center=True)
+        assert y + self.closed.height() <= SAFE_B + 5, y + self.closed.height()
 
     def draw(self, fr, t):
         p = ease_back(t / 0.55, 1.3)
-        lg = logo("red", 520)
-        paste_alpha(fr, lg, W / 2, 330 + lg.height / 2, alpha=clamp(t / 0.2), scale=0.7 + 0.3 * p, anchor="c")
+        lg = logo("red", self.logo_h)
+        paste_alpha(fr, lg, W / 2, self.logo_y + lg.height / 2, alpha=clamp(t / 0.2), scale=0.7 + 0.3 * p, anchor="c")
         self.title.draw(fr, t)
         # trait rouge sous le titre
         q = ease_out((t - 0.7) / 0.45)
         if q > 0:
-            lw = 560 * q
-            ImageDraw.Draw(fr).rounded_rectangle((W / 2 - lw / 2, 1068, W / 2 + lw / 2, 1078), 5, fill=RED + (255,))
+            lw = 640 * q
+            ImageDraw.Draw(fr).rounded_rectangle((W / 2 - lw / 2, self.line_y, W / 2 + lw / 2, self.line_y + 11), 5, fill=RED + (255,))
         for el in (self.addr1, self.addr2, self.hours, self.closed):
             el.draw(fr, t)
 
@@ -377,8 +454,8 @@ def timeline_v1():
     rv_stack = []
     shots = [
         Shot(2.0, "full", "morilles_main", z=(1.0, 1.13), c0=(0, -0.2), c1=(0.05, 0.1), texts=[
-            Typer("Il suffit parfois de", TY - 20, t0=0.0, size=54, cps=36),
-            Title([[("3 beaux", BROWN)], [("ingrédients.", RED)]], TY + 70, t0=0.45, size=112)]),
+            Stack([Typer("Il suffit parfois de", 0, t0=0.0, size=54, cps=36),
+                   Title([[("3 beaux", BROWN)], [("ingrédients.", RED)]], 0, t0=0.45, size=112)], TY - 120)]),
         Shot(1.4, "print", "ravioli_farce", rot=-4, print_w=720, texts=[
             Title([[("Des ", BROWN), ("morilles.", RED)]], 1330, t0=0.12, size=94)]),
         Shot(1.4, "print", "ravioli_pliage", rot=3, print_w=720,
@@ -388,8 +465,8 @@ def timeline_v1():
              stack=[("ravioli_farce", -4, 0, 0, None), ("ravioli_pliage", 3, 0, 0, None)], texts=[
             Title([[("Et du ", BROWN), ("temps.", RED)]], 1330, t0=0.12, size=94)]),
         Shot(2.0, "card", "facade", z=(1.22, 1.0), c0=(0.15, -0.35), c1=(0, 0), texts=[
-            Typer("Je suis né à", TY - 10, t0=0.1, size=50, cps=30),
-            Title([[("Shanghai.", RED)]], TY + 70, t0=0.6, size=110)]),
+            Stack([Typer("Je suis né à", 0, t0=0.1, size=50, cps=30),
+                   Title([[("Shanghai.", RED)]], 0, t0=0.6, size=110)], TY)]),
         Shot(1.7, "print", "porte_saint_denis", rot=2.5, print_w=700, caption="Paris, porte Saint-Denis", texts=[
             Title(["Arrivé à Paris", [("à 20 ans.", RED)]], 1300, t0=0.1, size=94)]),
         Shot(1.4, "card", "mapo_ingredients", z=(1.0, 1.1), c0=(-0.2, -0.2), c1=(0.1, 0.1), texts=[
@@ -409,7 +486,7 @@ def timeline_v1():
         Shot(2.0, "card", "salle", z=(1.0, 1.1), c0=(-0.3, 0), c1=(0.3, 0), texts=[
             Title(["Une petite salle.", [("Comme à la maison.", RED)]], TY, t0=0.1, size=90)]),
         Shot(1.8, "card", "bento_nouilles", z=(1.0, 1.06), c0=(0, -0.1), c1=(0, 0.1), texts=[
-            Title(["Le midi : bento", [("maison ", BROWN), ("12,90 €", RED)]], TY + 20, t0=0.08, size=88)]),
+            Title(["Le midi : bento", [("maison ", BROWN), ("12,90 €", RED)]], TY, t0=0.08, size=88)]),
         EndCard(3.4),
     ]
     return shots
@@ -423,26 +500,31 @@ def timeline_v15():
     return [
         Shot(1.8, "full", "mapo_wok", z=(1.0, 1.15), c0=(0, 0.1), c1=(0, -0.15), texts=[
             BigNum("3", W / 2, 640, t0=0.0),
-            Title(["plats à goûter", [("chez Kaï", RED)]], TY - 150, t0=0.35, size=96, center=True),
-            Typer("(le n°1 est fait main)", TY + 190, t0=0.9, size=42, center=True, cps=40, bold=False)]),
+            Stack([Title(["plats à goûter", [("chez Kaï", RED)]], 0, t0=0.35, size=96, center=True),
+                   Typer("(le n°1 est fait main)", 0, t0=0.9, size=42, center=True, cps=40, bold=False)], 1010)]),
         Shot(1.7, "card", "mapo_flatlay", z=(1.12, 1.0), texts=[
-            Typer("N°3", TY - 20, t0=0.0, size=60, cps=20),
-            Chip("Mapo tofu", TY + 70, t0=0.15, sub="tofu soyeux, poivre du Sichuan")]),
+            Stack([Typer("N°3", 0, t0=0.0, size=60, cps=20),
+                   Chip("Mapo tofu", 0, t0=0.15, sub="tofu soyeux, poivre du Sichuan")], TY)]),
         Shot(1.5, "print", "canard_laque", rot=-3, print_w=700, texts=[
-            Typer("N°2", 1270, t0=0.0, size=60, cps=20),
-            Chip("Canard laqué", 1355, t0=0.12)]),
+            Stack([Typer("N°2", 0, t0=0.0, size=60, cps=20),
+                   Chip("Canard laqué", 0, t0=0.12)], 1270)]),
         Shot(1.4, "full", "morilles_main", z=(1.0, 1.12), c0=(0, -0.1), c1=(0, 0.1), texts=[
-            Typer("N°1", TY - 20, t0=0.0, size=60, cps=20),
-            Chip("Raviolis aux morilles", TY + 70, t0=0.12, size=66)]),
+            Stack([Typer("N°1", 0, t0=0.0, size=60, cps=20),
+                   Chip("Raviolis aux morilles", 0, t0=0.12, size=66)], TY)]),
         Shot(1.1, "print", "ravioli_pliage", rot=3, print_w=720, texts=[
             Title(["pliés un par un"], 1330, t0=0.08, size=94)]),
         Shot(1.4, "print", "ravioli_plateau", rot=-1.5, print_w=720, stack=[("ravioli_pliage", 3, 0, 0, None)], texts=[
             Chip("6 € les 3", 1340, t0=0.1, size=74)]),
         Shot(1.2, "print", "cold_brew_tea", rot=2, print_w=700, texts=[
             Title([[("+ thé glacé ", BROWN), ("maison", RED)]], 1330, t0=0.08, size=94)]),
+        Shot(1.6, "card", "bento_nouilles", z=(1.0, 1.06), c0=(0, -0.1), c1=(0, 0.1), texts=[
+            Title(["Le midi : bento", [("maison ", BROWN), ("12,90 €", RED)]], TY, t0=0.08, size=88)]),
+        Shot(1.5, "card", "facade", z=(1.2, 1.0), c0=(0.15, -0.35), c1=(0, 0), texts=[
+            Stack([Typer("Cuisine de Shanghai,", 0, t0=0.05, size=50, cps=40),
+                   Title([[("rue du Faubourg.", RED)]], 0, t0=0.4, size=96)], TY)]),
         Shot(1.5, "card", "salle", z=(1.0, 1.1), c0=(-0.3, 0), c1=(0.3, 0), texts=[
-            Title(["Cuisine de Shanghai,", [("rue du Faubourg.", RED)]], TY, t0=0.08, size=86)]),
-        EndCard(3.4),
+            Title(["Une petite salle.", [("Comme à la maison.", RED)]], TY, t0=0.08, size=90)]),
+        EndCard(3.24),
     ]
 
 
@@ -450,19 +532,20 @@ def timeline_v15():
 def frame_at(shots, t_global):
     t0 = 0.0
     for i, s in enumerate(shots):
-        if t_global < t0 + s.dur or i == len(shots) - 1:
+        sp = 1.0 if isinstance(s, EndCard) else SPEED
+        if t_global < t0 + s.dur / sp or i == len(shots) - 1:
             fr = BG.copy().convert("RGBA")
-            t = min(t_global - t0, s.dur - 1e-6)
+            t = min((t_global - t0) * sp, s.dur - 1e-6)
             if isinstance(s, EndCard):
                 s.draw(fr, t)
             else:
                 draw_shot(fr, s, t, punch=i > 0)
             return fr.convert("RGB")
-        t0 += s.dur
+        t0 += s.dur / sp
 
 
 def total(shots):
-    return sum(s.dur for s in shots)
+    return sum(s.dur / (1.0 if isinstance(s, EndCard) else SPEED) for s in shots)
 
 
 def render_video(shots, out_name):
