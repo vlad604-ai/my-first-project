@@ -1,0 +1,81 @@
+{
+  "project": "Comptoir d'accueil sur mesure",
+  "version": "B — TikTok 15 s (photos + 2 plans animés Runway)",
+  "output": "DOMOVA_comptoir_B_tiktok_15s_runway.mp4",
+  "audio": "silent",
+  "shots": [
+    {
+      "id": "hook",
+      "kind": "runway",
+      "start_frame": "sources/3_apres.jpg",
+      "placeholder_photo": "sources/3_apres.jpg",
+      "ratio": "4:3",
+      "duration": 4,
+      "prompt": "Slow, smooth cinematic dolly-in toward the reception counter. Camera movement only: the room, the counter, the wall mouldings, the wooden slats and the LED lighting stay exactly as in the photo, nothing is added, removed or changed. Natural warm light, steady, no people.",
+      "framing": "window",
+      "title": "CE COMPTOIR ?",
+      "title_size": 80,
+      "title_weight": "Medium",
+      "label": "RÉALISATION DOMOVA",
+      "status": "à faire",
+      "upload_file": "runway_inputs/3_apres_runway.jpg",
+      "upload_size": 195023,
+      "upload_mime": "image/jpeg"
+    },
+    {
+      "id": "avant",
+      "kind": "photo",
+      "src": "sources/1_avant.jpg",
+      "duration": 3.2,
+      "transition_in": "whip",
+      "transition_dur": 0.3,
+      "label": "AVANT",
+      "title": "Il y a 3 semaines.",
+      "chips": [
+        "Ossature métallique"
+      ]
+    },
+    {
+      "id": "pendant",
+      "kind": "photo",
+      "src": "sources/2_pendant.jpg",
+      "duration": 3.2,
+      "transition_in": "whip",
+      "transition_dur": 0.3,
+      "label": "PENDANT",
+      "chips": [
+        "Moulures",
+        "Plan de travail"
+      ]
+    },
+    {
+      "id": "reveal",
+      "kind": "runway",
+      "start_frame": "sources/3_apres.jpg",
+      "placeholder_photo": "sources/3_apres.jpg",
+      "ratio": "4:3",
+      "duration": 4,
+      "prompt": "Gentle lateral orbit to the right around the finished reception counter, slow and premium. Camera movement only: architecture, materials, mouldings, wood slats and LED strips stay exactly as in the photo; nothing appears or disappears. Soft natural light.",
+      "framing": "window",
+      "transition_in": "arch",
+      "transition_dur": 0.9,
+      "label": "APRÈS",
+      "title": "Sur mesure.",
+      "chips": [
+        "Éclairage LED intégré"
+      ],
+      "status": "à faire",
+      "upload_file": "runway_inputs/3_apres_runway.jpg",
+      "upload_size": 195023,
+      "upload_mime": "image/jpeg"
+    }
+  ],
+  "endcard": {
+    "bg": "bordeaux",
+    "lines": [
+      "Votre projet commence ici."
+    ],
+    "cta": "DEMANDEZ VOTRE DEVIS",
+    "duration": 2.6
+  }
+}

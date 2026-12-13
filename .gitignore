@@ -1,0 +1,5 @@
+# Studio : fichiers générés (régénérables ou payants mais volumineux)
+**/preview/
+**/runway_inputs/
+**/clips/
+__pycache__/
