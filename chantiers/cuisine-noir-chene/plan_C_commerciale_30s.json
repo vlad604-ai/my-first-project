@@ -1,0 +1,106 @@
+{
+  "project": "Cuisine noir & chêne sur mesure",
+  "version": "C — Publicité commerciale 30 s (photos, 0 crédit)",
+  "output": "DOMOVA_cuisine_C_commerciale_30s.mp4",
+  "audio": "silent",
+  "shots": [
+    {
+      "id": "ouverture",
+      "kind": "photo",
+      "src": "sources/2_apres_vue_ensemble.jpg",
+      "duration": 5.2,
+      "zoom": [
+        1.0,
+        0.92
+      ],
+      "label": "RÉALISATION DOMOVA",
+      "title": "Une cuisine pensée\npour son espace."
+    },
+    {
+      "id": "pendant",
+      "kind": "photo",
+      "src": "sources/1_pendant_pose.jpg",
+      "duration": 6.2,
+      "transition_in": "dissolve",
+      "transition_dur": 0.6,
+      "zoom": [
+        1.0,
+        0.92
+      ],
+      "label": "PENDANT",
+      "title": "Pose et ajustements\nsur place.",
+      "chips": [
+        "Meubles sur mesure",
+        "Plan de travail chêne"
+      ]
+    },
+    {
+      "id": "reveal",
+      "kind": "photo",
+      "src": "sources/4_apres_meubles_four.jpg",
+      "duration": 6.6,
+      "transition_in": "arch",
+      "transition_dur": 0.9,
+      "zoom": [
+        1.0,
+        0.92
+      ],
+      "label": "APRÈS",
+      "title": "Le résultat.",
+      "chips": [
+        "Façades noires sans poignées",
+        "Four encastré"
+      ]
+    },
+    {
+      "id": "detail",
+      "kind": "photo",
+      "src": "sources/3_apres_plaque_four.jpg",
+      "duration": 6.0,
+      "transition_in": "dissolve",
+      "transition_dur": 0.6,
+      "center": [
+        512,
+        360
+      ],
+      "center_end": [
+        512,
+        900
+      ],
+      "zoom": [
+        0.93,
+        0.93
+      ],
+      "label": "APRÈS",
+      "title": "Chaque détail compte.",
+      "chips": [
+        "Plaque et four alignés"
+      ]
+    },
+    {
+      "id": "ensemble",
+      "kind": "photo",
+      "src": "sources/2_apres_vue_ensemble.jpg",
+      "duration": 6.0,
+      "transition_in": "dissolve",
+      "transition_dur": 0.6,
+      "zoom": [
+        0.9,
+        1.0
+      ],
+      "label": "APRÈS",
+      "title": "Chaque finition aussi.",
+      "chips": [
+        "Évier et mitigeur noirs"
+      ]
+    }
+  ],
+  "endcard": {
+    "bg": "creme",
+    "lines": [
+      "De l'idée à la réalisation."
+    ],
+    "cta": "DEMANDEZ VOTRE DEVIS",
+    "duration": 3.3
+  }
+}

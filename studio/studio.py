@@ -235,11 +235,12 @@ def photo_shot(plan, s):
     img = fx.load_photo(rel(plan, s["src"]))
     ih, iw = img.shape[:2]
     cx, cy = s.get("center", [iw / 2, ih / 2])
+    cx1, cy1 = s.get("center_end", [cx, cy])  # panoramique / bascule (ex. photo portrait : du haut vers le bas)
     zoom = s.get("zoom", [1.0, 0.93])  # 1.0 = photo entière ; poussée lente <= 10 % par défaut
-    k0, k1 = (cx, cy, iw * zoom[0]), (cx, cy, iw * zoom[1])
+    k0, k1 = (cx, cy, iw * zoom[0]), (cx1, cy1, iw * zoom[1])
     if s.get("framing", "window") == "window":
         return fx.FramedShot(img, k0, k1)
-    return fx.Shot(img, (cx, cy, ih * zoom[0]), (cx, cy, ih * zoom[1]))
+    return fx.Shot(img, (cx, cy, ih * zoom[0]), (cx1, cy1, ih * zoom[1]))
 
 
 TRANSITIONS = {
@@ -258,7 +259,7 @@ def overlays_for(s, t0, t1):
         else:
             ovs.append(fx.ov_label(s["label"], t0 + 0.3, t1 - 0.1))
     if s.get("title"):
-        ovs.append(fx.ov_text(s["title"], t0 + 0.35, t1 - 0.1, y=430 if window else 440,
+        ovs.append(fx.ov_text(s["title"], t0 + 0.35, t1 - 0.1, y=(405 if "\n" in s["title"] else 430) if window else 440,
                               size=s.get("title_size", 60), color="#111111" if window else "#FEF5E7",
                               shadow=0 if window else 0.8, weight=s.get("title_weight", "Regular")))
     chips = s.get("chips", [])

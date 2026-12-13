@@ -1,0 +1,87 @@
+{
+  "project": "Cuisine noir & chêne sur mesure",
+  "version": "B — TikTok 15 s (photos, 0 crédit)",
+  "output": "DOMOVA_cuisine_B_tiktok_15s.mp4",
+  "audio": "silent",
+  "shots": [
+    {
+      "id": "hook",
+      "kind": "photo",
+      "src": "sources/2_apres_vue_ensemble.jpg",
+      "duration": 3.4,
+      "zoom": [
+        1.0,
+        0.9
+      ],
+      "label": "RÉALISATION DOMOVA",
+      "title": "CETTE CUISINE ?",
+      "title_size": 80,
+      "title_weight": "Medium"
+    },
+    {
+      "id": "pendant",
+      "kind": "photo",
+      "src": "sources/1_pendant_pose.jpg",
+      "duration": 3.4,
+      "transition_in": "whip",
+      "transition_dur": 0.3,
+      "zoom": [
+        1.0,
+        0.92
+      ],
+      "label": "PENDANT",
+      "title": "Posée sur mesure.",
+      "chips": [
+        "Plan de travail chêne"
+      ]
+    },
+    {
+      "id": "detail",
+      "kind": "photo",
+      "src": "sources/3_apres_plaque_four.jpg",
+      "duration": 3.4,
+      "transition_in": "whip",
+      "transition_dur": 0.3,
+      "center": [
+        512,
+        360
+      ],
+      "center_end": [
+        512,
+        900
+      ],
+      "zoom": [
+        0.93,
+        0.93
+      ],
+      "label": "APRÈS",
+      "title": "Tout est encastré.",
+      "chips": [
+        "Plaque + four"
+      ]
+    },
+    {
+      "id": "reveal",
+      "kind": "photo",
+      "src": "sources/4_apres_meubles_four.jpg",
+      "duration": 4.4,
+      "transition_in": "arch",
+      "transition_dur": 0.9,
+      "zoom": [
+        0.94,
+        1.0
+      ],
+      "label": "APRÈS",
+      "title": "Noir mat. Chêne. Sur mesure.",
+      "title_size": 54
+    }
+  ],
+  "endcard": {
+    "bg": "bordeaux",
+    "lines": [
+      "Votre cuisine commence ici."
+    ],
+    "cta": "DEMANDEZ VOTRE DEVIS",
+    "duration": 2.5
+  }
+}
