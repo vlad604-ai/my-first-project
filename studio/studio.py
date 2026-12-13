@@ -191,9 +191,16 @@ class VideoShot:
     du décor DOMOVA (framing='window') ou en plein écran 9:16 (framing='full'). Si le plan est plus
     long que le clip, la dernière image est tenue (jamais d'étirement ni d'accélération cachée)."""
 
-    def __init__(self, path, framing="window", trim_start=0.0):
-        self.path, self.framing, self.trim = str(path), framing, trim_start
-        self.w, self.h = (fx.WIN_W, fx.WIN_H) if framing == "window" else (fx.W, fx.H)
+    def __init__(self, path, framing="window", trim_start=0.0, fit="contain"):
+        self.path, self.framing, self.trim, self.fit = str(path), framing, trim_start, fit
+        self.W, self.H = (fx.WIN_W, fx.WIN_H) if framing == "window" else (fx.W, fx.H)
+        self.w, self.h = self.W, self.H
+        if fit == "contain":  # clip entier visible (ex. 16:9 dans la fenêtre 4:3), bandes = clip flouté
+            r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                "stream=width,height", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+            vw, vh = map(int, r.stdout.strip().split(",")[:2])
+            sc = min(self.W / vw, self.H / vh)
+            self.w, self.h = int(vw * sc) // 2 * 2, int(vh * sc) // 2 * 2
         self.n = max(1, int((probe_duration(path) - trim_start) * fx.FPS))
         self.proc, self.cur, self.last = None, -1, None
 
@@ -201,7 +208,7 @@ class VideoShot:
         if self.proc:
             self.proc.kill()
         vf = (f"fps={fx.FPS},scale={self.w}:{self.h}:force_original_aspect_ratio=increase:flags=lanczos,"
-              f"crop={self.w}:{self.h}")
+              f"crop={self.w}:{self.h}")  # en contain, w/h ont déjà le ratio du clip : aucun recadrage
         self.proc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-ss", f"{self.trim + idx / fx.FPS:.3f}", "-i", self.path, "-an", "-vf", vf,
              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -222,13 +229,32 @@ class VideoShot:
             raise SystemExit(f"Impossible de lire le clip {self.path}")
         return self.last.astype(np.float32) / 255
 
+    def _fill(self, img):
+        """Clip entier : en fenêtre, posé sur le décor blanc chaud avec filets champagne ; en plein écran, bandes floutées."""
+        if (self.w, self.h) == (self.W, self.H):
+            return img
+        oy, ox = (self.H - self.h) // 2, (self.W - self.w) // 2
+        if self.framing == "window":
+            bg = fx.framed_decor()[fx.WIN_TOP:fx.WIN_BOT].copy()
+            bg[oy:oy + self.h, ox:ox + self.w] = img
+            for y in (oy - 2, oy + self.h):
+                bg[y:y + 2, ox:ox + self.w] = fx.lerp(bg[y:y + 2, ox:ox + self.w], fx.CHAMPAGNE_DARK, 0.8)
+            return bg
+        import cv2
+        sc = max(self.W / self.w, self.H / self.h)
+        big = cv2.resize(img, (int(self.w * sc) + 2, int(self.h * sc) + 2), interpolation=cv2.INTER_LINEAR)
+        y0, x0 = (big.shape[0] - self.H) // 2, (big.shape[1] - self.W) // 2
+        bg = cv2.GaussianBlur(big[y0:y0 + self.H, x0:x0 + self.W], (0, 0), 30) * 0.55
+        bg[oy:oy + self.h, ox:ox + self.w] = img
+        return bg
+
     def frame(self, t, dur):
-        img = self._get(int(t * fx.FPS))
+        img = self._fill(self._get(int(t * fx.FPS)))
         if self.framing != "window":
             return img
         f = fx.framed_decor().copy()
         f[fx.WIN_TOP:fx.WIN_BOT] = img
-        return fx.restore_decor(f)
+        return f if (self.w, self.h) != (self.W, self.H) else fx.restore_decor(f)
 
 
 def photo_shot(plan, s):
@@ -291,7 +317,7 @@ def build_timeline(plan):
                 else:
                     raise SystemExit(f"[{s['id']}] clip Runway absent : lancer la génération puis `fetch`.")
             else:
-                vs = VideoShot(rel(plan, s["clip"]), s.get("framing", "window"), s.get("trim_start", 0.0))
+                vs = VideoShot(rel(plan, s["clip"]), s.get("framing", "window"), s.get("trim_start", 0.0), s.get("fit", "contain"))
                 render, framed = vs.frame, s.get("framing", "window") == "window"
         else:
             raise SystemExit(f"type de plan inconnu : {s['kind']}")

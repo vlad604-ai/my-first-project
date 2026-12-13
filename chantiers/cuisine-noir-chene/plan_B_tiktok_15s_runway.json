@@ -7,7 +7,7 @@
     {
       "id": "hook",
       "kind": "runway",
-      "duration": 4,
+      "duration": 3.4,
       "zoom": [
         1.0,
         0.9
@@ -20,13 +20,14 @@
       "placeholder_photo": "sources/2_apres_vue_ensemble.jpg",
       "ratio": "4:3",
       "prompt": "Slow smooth dolly forward along the galley kitchen, following the line of the black cabinets and oak worktop toward the window. Camera movement only: the kitchen, cabinets, oven, worktop, sink, sockets, floor and walls stay exactly as in the photo; nothing is added, removed or changed. No people. Natural light.",
-      "status": "à faire",
-      "task_id": null,
-      "result_url": null,
-      "clip": null,
+      "status": "terminé",
+      "task_id": "4160d925-2cf8-43d6-8b93-4ee1ab661139",
+      "result_url": "https://dnznrvs05pmza.cloudfront.net/gemini-omni-1-2-flash/4160d925-2cf8-43d6-8b93-4ee1ab661139/Slow_smooth_dolly_forward_along_the_galley_kitchen__following_the_line_of_the_black_cabinets_and_oak.mp4?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOWQ3NTJkNzVkN2NjMDY2MiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzMxNTA2MX0.HKxmftoprD2QDqYTrhvGmuEaBqBFIQFLFSeysar9wPQ",
+      "clip": "clips/hook.mp4",
       "upload_file": "runway_inputs/2_apres_vue_ensemble_runway.jpg",
       "upload_size": 180119,
-      "upload_mime": "image/jpeg"
+      "upload_mime": "image/jpeg",
+      "model": "gemini-omni-1.2-flash"
     },
     {
       "id": "pendant",
@@ -73,7 +74,7 @@
     {
       "id": "reveal",
       "kind": "runway",
-      "duration": 5,
+      "duration": 4.4,
       "transition_in": "arch",
       "transition_dur": 0.9,
       "zoom": [
@@ -87,13 +88,14 @@
       "placeholder_photo": "sources/4_apres_meubles_four.jpg",
       "ratio": "4:3",
       "prompt": "Slow lateral tracking shot from left to right along the black kitchen cabinets and built-in oven under the oak worktop. Camera movement only: cabinets, oven, worktop, sockets, floor and walls stay exactly as in the photo; nothing is added, removed or changed. No people. Soft natural light.",
-      "status": "à faire",
-      "task_id": null,
-      "result_url": null,
-      "clip": null,
+      "status": "terminé",
+      "task_id": "b708a124-d182-4b47-b162-3b39b1359709",
+      "result_url": "https://dnznrvs05pmza.cloudfront.net/gemini-omni-1-2-flash/b708a124-d182-4b47-b162-3b39b1359709/Slow_lateral_tracking_shot_from_left_to_right_along_the_black_kitchen_cabinets_and_built_in_oven_und.mp4?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZTgxNzMwNmQ4YmYwZjE2MSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzI1MTQzN30.E9DpJSLLpZRJ0nxShj228XJwUEI_-kISdw1F7cN81FA",
+      "clip": "clips/reveal.mp4",
       "upload_file": "runway_inputs/4_apres_meubles_four_runway.jpg",
       "upload_size": 160562,
-      "upload_mime": "image/jpeg"
+      "upload_mime": "image/jpeg",
+      "model": "gemini-omni-1.2-flash"
     }
   ],
   "endcard": {

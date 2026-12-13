@@ -18,11 +18,13 @@ Le montage local est gratuit : seuls les plans générés par Runway consomment 
 | Assets | uniquement les exemples Runway par défaut |
 | Dépréciation | GPT Image 2 arrêté le 10/02/2027 (on ne s'en sert pas) |
 
-**Réseau de cet environnement** : l'envoi de fichiers à Runway passe par `*.amazonaws.com` (autorisé).
-Les hôtes `*.cloudfront.net` et `app.runwayml.com` sont **refusés** par le proxy. Si Runway sert les
-vidéos générées depuis CloudFront, `studio.py fetch` échouera : il faudra soit autoriser l'hôte exact
-indiqué dans l'erreur (réglage réseau de l'environnement, uniquement avec ton accord), soit faire
-l'assemblage côté Runway (`stitch_videos`, sans textes ni décor DOMOVA). À vérifier au premier clip.
+**Réseau de cet environnement** : l'envoi à Runway passe par `*.amazonaws.com`. Les vidéos générées sont
+servies par `dnznrvs05pmza.cloudfront.net`, autorisé le 13/12/2026 avec l'accord de l'utilisateur
+(environnement personnel « my-first-project (images) »). Les autres hôtes CloudFront de Runway restent fermés.
+
+**Format des clips** : Gemini Omni Flash ne propose pas le 4:3 et rend du 16:9 (1280×720) à partir d'une
+photo 4:3. Le studio pose alors le clip **entier** dans la fenêtre, sur le décor blanc chaud (`fit: contain`,
+par défaut) ; `"fit": "cover"` remplit la fenêtre en recadrant les côtés.
 
 ## 2. Outils Runway réellement disponibles
 
