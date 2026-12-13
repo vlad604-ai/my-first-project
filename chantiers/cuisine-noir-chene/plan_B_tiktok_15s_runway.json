@@ -23,7 +23,10 @@
       "status": "à faire",
       "task_id": null,
       "result_url": null,
-      "clip": null
+      "clip": null,
+      "upload_file": "runway_inputs/2_apres_vue_ensemble_runway.jpg",
+      "upload_size": 180119,
+      "upload_mime": "image/jpeg"
     },
     {
       "id": "pendant",
@@ -87,7 +90,10 @@
       "status": "à faire",
       "task_id": null,
       "result_url": null,
-      "clip": null
+      "clip": null,
+      "upload_file": "runway_inputs/4_apres_meubles_four_runway.jpg",
+      "upload_size": 160562,
+      "upload_mime": "image/jpeg"
     }
   ],
   "endcard": {
