@@ -60,7 +60,8 @@ pages.append(page(f'''<div class="cols">
  "Toute la lumière est concentrée dans le séjour, sous la double hauteur."])}
 <h3>Périmètre</h3><p>Le projet porte <b>uniquement sur le rez-de-chaussée</b>. L'étage n'est pas concerné. L'escalier, les fenêtres, les portes extérieures et la hauteur sous plafond restent inchangés.</p></div>
 <div><h3>Le projet</h3>{bullets([
- "Déposer les cloisons de la cuisine, du couloir, des placards, de la salle d'eau et du WC pour créer <b>un seul grand volume</b> de la rue jusqu'au jardin.",
+ "Déposer les cloisons de la cuisine, des placards, de la salle d'eau et du WC pour créer <b>un grand volume</b> cuisine, salle à manger et salon.",
+ "Une <b>vraie entrée d'environ 4 m</b>, séparée de la cuisine, avec rangements, plafond terracotta et une <b>arche</b> au bout.",
  "Une <b>grande cuisine en L</b> entièrement équipée, avec un <b>îlot d'environ 3 m</b>. Tout l'électroménager est intégré, rien n'est apparent.",
  "Une <b>salle à manger</b> au centre, qui relie la cuisine et le salon.",
  "Un <b>salon généreux</b> côté jardin : grand canapé d'angle sous l'escalier, Frame TV en face.",
@@ -72,7 +73,7 @@ pages.append(page(f'''<div class="cols">
 pages.append(page(f'''<div class="cols wide-l">
 <div class="imgbox"><img src="file://{OUT}/existant_demolition.png"></div>
 <div><h3>Ce qui est déposé</h3>{bullets([
- "Les cloisons de la cuisine, du couloir et des placards.",
+ "Les cloisons de la cuisine et des placards. Le couloir est conservé et devient une vraie entrée, fermée côté cuisine.",
  "La salle d'eau et le WC (les arrivées et évacuations sont réutilisées pour la cuisine).",
  "Le mur entre l'ancienne salle d'eau et le séjour, <b>sous réserve de diagnostic</b>."])}
 <h3>Ce qui est conservé</h3>{bullets([
@@ -93,12 +94,12 @@ pages.append(page(f'''{render("3d","big")}''', "Vue 3D d'ensemble", "05 · Rendu
 def room(key, title, kicker, text, items):
     return page(f'''<div class="cols room">{render(key,"tall")}<div><p class="lead">{text}</p>{bullets(items)}</div></div>''', title, kicker)
 
-pages.append(room("entree", "L'entrée", "06 · Rendus", "Dès la porte, le regard traverse tout le niveau jusqu'au jardin.", [
- "Placard toute hauteur, portes lisses sans poignée.",
- "Console en chêne et travertin, grand miroir en arche à cadre laiton.",
- "Banc en bouclette avec un coussin kilim, tapis de couloir berbère.",
- "Suspension lanterne marocaine en laiton ajouré.",
- "Quelques moulures légères et une fine corniche."]))
+pages.append(room("entree", "L'entrée", "06 · Rendus", "Une vraie entrée d'environ 4 m, séparée de la cuisine, qui se termine par une arche ouvrant sur le séjour.", [
+ "Plafond peint en orange terracotta sur toute la longueur de l'entrée.",
+ "Arche au bout de l'entrée, dans le même terracotta, pour entrer dans la salle à manger et le salon.",
+ "Placards toute hauteur sur le côté, portes lisses sans poignée.",
+ "Tableau électrique intégré dans un placard, niches éclairées avec céramiques et petite lanterne en laiton.",
+ "Tapis de couloir berbère, spots encastrés, quelques moulures légères."]))
 pages.append(room("cuisine", "La cuisine et le grand îlot", "07 · Rendus", "Une grande cuisine entièrement équipée, où tout est caché : on ne voit que des façades lisses et le plan de travail.", [
  "Cuisine en L : linéaire mural avec plaque à induction, évier et lave-vaisselle sous la fenêtre côté rue.",
  "Deux blocs de colonnes : frigo, congélateur, fours, garde-manger et placard à appareils.",
