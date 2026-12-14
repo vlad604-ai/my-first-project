@@ -27,7 +27,7 @@ def render(key, cls=""):
         return f'<div class="shot {cls}"><img src="file://{p}"></div>'
     missing.append(key)
     return (f'<div class="shot ph {cls}"><div><div class="ph-t">Rendu photoréaliste · {html.escape(title)}</div>'
-            f'<div class="ph-s">Image à insérer (fichier rendus/{key}.png)</div>'
+            f'<div class="ph-s">Visuel d\'ambiance non contractuel</div>'
             f'<a href="{html.escape(url)}">Voir le rendu en ligne</a></div></div>')
 
 def bullets(items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
