@@ -9,6 +9,7 @@ RENDERS = {
  "couloir": ("Vue du séjour vers l'entrée", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/628a113a-5a3b-484c-bb86-84dcfe7338ca/e6dea780-1a05-4bc5-82e8-55b84a419ca9/Photorealistic_eye_level_interior_photograph_taken_from_the_.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZGMxYjlkYWVlYTQxOTE4MyIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQ0MDU1OH0.ZopC9INUnbP-pkwzFPGz1Quoazr8PTKi058DSfDuyXc"),
  "cuisine": ("Cuisine", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/12accf5b-754d-472d-9095-4f32502fdf26/0c274b67-356c-478c-ac33-60e733c3044d/Edit__input__keep_the_camera__the_huge_off_white_kitchen_arc.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNGJjZTNjYmM1NzViMDI0NiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzM3ODM2NH0.tDI3ddWEHGOcBVsTLTfsCOWjM_YsBi-VqDF1e-jzV48"),
  "sejour": ("Salle à manger & salon", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/3dc26399-bdc8-4324-82c0-24a77e4e1bba/6b6908b6-7f36-4651-a548-532a3298981c/Edit__input__change_ONLY_the_floor__Replace_the_wide_plank_f.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiN2I1Yzc1ZmY4Y2ExMDUyZSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQxMDY4N30.cCjqRWT4_FAsWPZwHK0b2gijJuCfgOvBNFX4cG4WpJU"),
+ "tv": ("Vue depuis le canapé", "PENDING"),
  "salon": ("Salon", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/9f1dd0b7-da35-4cb1-badd-988cb0b97abb/f0e7665e-363a-47ed-8381-a4a229a04dc7/Edit__input___marked_is_a_phone_screenshot_of_the_same_image.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiN2Y5ZDg5ZTBlNzZmOWU1ZSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQxODA4MH0.Ixzu7OnkO8onI4kv4tt_RFMklbmvt2R2Tym7FYvag1M"),
 }
 
@@ -123,6 +124,7 @@ pages.append(room("salon", "Le salon", "09 · Rendus", "Un salon généreux, qui
  "Tapis berbère à losanges, poufs en cuir cognac, plateau à thé en laiton.",
  "Lanterne marocaine ajourée, lampe en céramique, lampadaire en papier.",
  "Escalier conservé, rafraîchi : marches en chêne clair et garde-corps fin."]))
+pages.append(page(f'''{render("tv","big")}''', "Assis dans le canapé, face à la Frame TV", "09 · Rendus"))
 
 # matériaux
 PAL = [("#F6F2EB","Murs","blanc cassé chaud"),("#D9BF98","Sol","parquet chêne clair point de Hongrie"),("#E8E3D9","Cuisine","façades greige mat sans poignée"),
