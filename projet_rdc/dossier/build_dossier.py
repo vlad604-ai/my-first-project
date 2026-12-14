@@ -100,12 +100,13 @@ pages.append(room("entree", "L'entrée", "06 · Rendus", "Une vraie entrée d'en
  "Placards toute hauteur sur le côté, portes lisses sans poignée.",
  "Tableau électrique intégré dans un placard, niches éclairées avec céramiques et petite lanterne en laiton.",
  "Tapis de couloir berbère, spots encastrés, quelques moulures légères."]))
-pages.append(room("cuisine", "La cuisine et le grand îlot", "07 · Rendus", "Une grande cuisine entièrement équipée, où tout est caché : on ne voit que des façades lisses et le plan de travail.", [
+pages.append(room("cuisine", "La cuisine et le grand îlot", "07 · Rendus", "Une grande cuisine entièrement équipée, ouverte sur le séjour par une grande arche, où tout est caché : on ne voit que des façades lisses et le plan de travail.", [
+ "Pas de cloison : une grande arche toute hauteur et toute largeur, du mur de gauche jusqu'au mur de l'entrée, sépare visuellement la cuisine du séjour.",
  "Cuisine en L : linéaire mural avec plaque à induction, évier et lave-vaisselle sous la fenêtre côté rue.",
  "Deux blocs de colonnes : frigo, congélateur, fours, garde-manger et placard à appareils.",
  "Hotte intégrée au plafond, façades greige mat sans poignée, détails en chêne cannelé.",
  "Plan de travail effet travertin, crédence en zellige crème.",
- "Grand îlot d'environ 3 m : plateau travertin, base en chêne cannelé, 4 tabourets cuir cognac et bouclette, suspensions en albâtre."]))
+ "Grand îlot d'environ 3 m : plateau travertin, base en chêne cannelé, 4 tabourets en rotin, suspensions en albâtre."]))
 pages.append(room("sejour", "La salle à manger et le salon", "08 · Rendus", "Le cœur du projet : un seul espace, de la table jusqu'au jardin.", [
  "Table ovale en travertin sur pied sculpté cannelé, 6 chaises arrondies en bouclette.",
  "Suspension sculpturale en globes de verre dépoli.",
