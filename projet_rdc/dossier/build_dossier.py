@@ -6,6 +6,7 @@ BORD = "#4A1420"; GOLD = "#AA8348"; CREME = "#F3E9DC"; INK = "#2A2326"; MUTE = "
 RENDERS = {
  "3d": ("Vue 3D d'ensemble", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/b96f34f3-e194-40b5-9922-01bec43ed6c5/b573e076-4e03-469d-ade3-ca309e18914b/Edit__input__keep_EVERYTHING_identical__camera__staircase__l.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNjMyNTljODgwNTU5NGY0YiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQxNTY4OH0.pvwKC945qt_o2vgXBjY71RUJZMDAajQcHEyAfSQP_6M"),
  "entree": ("Entrée", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/870cadae-a48f-4142-a78c-df4d67724652/5ddc490f-887a-4805-a8ef-1919320c605b/Edit__input__change_ONLY_the_floor__Replace_the_wide_plank_f.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMWVjZDllNGFkYzkzYzQ1YiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQxMjY4Mn0.GCX4e7JDoJMiQHLU95wLS06bXNU0dFL_3oFGAHvAWYY"),
+ "couloir": ("Vue du séjour vers l'entrée", "PENDING"),
  "cuisine": ("Cuisine", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/2f1de664-4b90-41f6-a590-dc032ee78f38/16bbb8f2-80f3-437b-a3bd-cfc3ef03fe28/Photorealistic_eye_level_interior_photograph_taken_FROM_THE_.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYWZiNzQyYWI2OWJjNDg4YiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQzNDE1NX0.r_tID21HXmr0ybiTMX9pZUDQWohyBIegSPJoVggnRZE"),
  "sejour": ("Salle à manger & salon", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/3dc26399-bdc8-4324-82c0-24a77e4e1bba/6b6908b6-7f36-4651-a548-532a3298981c/Edit__input__change_ONLY_the_floor__Replace_the_wide_plank_f.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiN2I1Yzc1ZmY4Y2ExMDUyZSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzQxMDY4N30.cCjqRWT4_FAsWPZwHK0b2gijJuCfgOvBNFX4cG4WpJU"),
  "salon": ("Salon", "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/16253514-36c5-4b4e-a11a-dfe06f3d6ff5/df6c9403-c5d7-4ef5-9fc1-d7605039950d/Edit__input__change_ONLY_the_floor__Replace_the_wide_plank_f.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZGI3MGFiYjBhNmQ0YjBiYiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzM4MzA4OH0.cHByoQQRW-Yrg2dKVxSUO6Wfm7kHefUy56fcgK3RGaI"),
@@ -62,7 +63,7 @@ pages.append(page(f'''<div class="cols">
 <div><h3>Le projet</h3>{bullets([
  "Déposer les cloisons de la cuisine, des placards, de la salle d'eau et du WC pour créer <b>un grand volume</b> cuisine, salle à manger et salon.",
  "Une <b>vraie entrée d'environ 4 m</b>, séparée de la cuisine, avec rangements, plafond terracotta et une <b>arche</b> au bout.",
- "Une <b>grande cuisine en L</b> entièrement équipée, avec un <b>îlot d'environ 3 m</b>. Tout l'électroménager est intégré, rien n'est apparent.",
+ "Une <b>grande cuisine en L</b> entièrement équipée, avec un <b>îlot d'environ 2,40 m</b>. Tout l'électroménager est intégré, rien n'est apparent.",
  "Une <b>salle à manger</b> au centre, qui relie la cuisine et le salon.",
  "Un <b>salon généreux</b> côté jardin : grand canapé d'angle sous l'escalier, Frame TV en face.",
  "Une ambiance <b>moderne et claire</b>, quelques moulures légères et des <b>touches marocaines</b> discrètes."])}
@@ -100,13 +101,17 @@ pages.append(room("entree", "L'entrée", "06 · Rendus", "Une vraie entrée d'en
  "Placards toute hauteur sur le côté, portes lisses sans poignée.",
  "Tableau électrique intégré dans un placard, niches éclairées avec céramiques et petite lanterne en laiton.",
  "Tapis de couloir berbère, spots encastrés, quelques moulures légères."]))
+pages.append(room("couloir", "Du séjour vers la porte d'entrée", "06 · Rendus", "Depuis le séjour, l'arche terracotta cadre toute la longueur de l'entrée jusqu'à la porte.", [
+ "L'arche de l'entrée et la grande arche de la cuisine sont sur la même ligne, côte à côte.",
+ "Le plafond terracotta guide le regard jusqu'à la porte d'entrée.",
+ "Placards et niches éclairées de chaque côté, tapis berbère, parquet point de Hongrie."]))
 pages.append(room("cuisine", "La cuisine et le grand îlot", "07 · Rendus", "Une grande cuisine entièrement équipée, ouverte sur le séjour par une grande arche, où tout est caché : on ne voit que des façades lisses et le plan de travail.", [
- "Pas de cloison : une grande arche toute hauteur et toute largeur, du mur de gauche jusqu'au mur de l'entrée, sépare visuellement la cuisine du séjour.",
+ "Pas de cloison : une grande arche toute hauteur et toute largeur, du mur de gauche jusqu'au mur de l'entrée, sur la même ligne que l'arche de l'entrée.",
  "Cuisine en L : linéaire mural avec plaque à induction, évier et lave-vaisselle sous la fenêtre côté rue.",
  "Deux blocs de colonnes : frigo, congélateur, fours, garde-manger et placard à appareils.",
  "Hotte intégrée au plafond, façades greige mat sans poignée, détails en chêne cannelé.",
  "Plan de travail effet travertin, crédence en zellige crème.",
- "Grand îlot d'environ 3 m : plateau travertin, base en chêne cannelé, 4 tabourets en rotin, suspensions en albâtre."]))
+ "Grand îlot d'environ 2,40 m : plateau travertin, base en chêne cannelé, 3 tabourets en rotin, suspensions en albâtre."]))
 pages.append(room("sejour", "La salle à manger et le salon", "08 · Rendus", "Le cœur du projet : un seul espace, de la table jusqu'au jardin.", [
  "Table ovale en travertin sur pied sculpté cannelé, 6 chaises arrondies en bouclette.",
  "Suspension sculpturale en globes de verre dépoli.",

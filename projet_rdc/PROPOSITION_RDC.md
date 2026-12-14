@@ -37,7 +37,7 @@ Relevé coté, sondage des murs, plans du constructeur si disponibles, position 
 ## 7. Variante B : grande cuisine, sans WC invité (`plans_rdc_variantes.png`)
 - La grande cuisine en L occupe tout l'ancien espace cuisine et placards, côté rue. L'évier est sous la fenêtre et on réutilise les arrivées et évacuations existantes.
 - Le long linéaire mural sert de plan de travail. Deux murs de colonnes (four et froid) sont placés côté entrée, autour du tableau électrique.
-- Un grand îlot central d'environ 3 m accueille 4 tabourets.
+- Un grand îlot central d'environ 2,40 m accueille 3 tabourets. Une grande arche toute hauteur et toute largeur, alignée avec l'arche de l'entrée, ouvre la cuisine sur le séjour, sans cloison.
 - Une table pour 6 fait la transition avec le salon.
 - On obtient un seul grand volume de la façade rue jusqu'au jardin, la lumière traverse tout le niveau.
 
