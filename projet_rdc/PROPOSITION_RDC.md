@@ -34,11 +34,11 @@ Parquet chêne clair grandes lames continu sur tout le niveau, murs blanc chaud,
 ## 6. Points à valider sur place
 Relevé coté, sondage des murs, plans du constructeur si disponibles, position des chutes et de la VMC, et accord de la copropriété (syndic / assemblée générale) avant toute intervention sur un mur porteur, puisqu'il s'agit d'un appartement.
 
-## 7. Variante B : tout ouvert, sans WC invité (`plans_rdc_variantes.png`)
-- La cuisine reste à l'emplacement de l'ancienne cuisine, côté rue, en L avec l'évier sous la fenêtre : on réutilise les arrivées et évacuations existantes, donc moins de travaux de plomberie.
-- L'îlot est placé devant, avec 3 tabourets tournés vers la pièce. Les colonnes four et frigo sont contre le mur de l'entrée.
-- Grande table pour 8 au centre, entre la cuisine et le salon.
-- Coin bureau et bibliothèque à la place de l'ancienne salle d'eau. Bar ou buffet contre le mur du tableau électrique.
+## 7. Variante B : grande cuisine, sans WC invité (`plans_rdc_variantes.png`)
+- La grande cuisine en L occupe tout l'ancien espace cuisine et placards, côté rue. L'évier est sous la fenêtre et on réutilise les arrivées et évacuations existantes.
+- Le long linéaire mural sert de plan de travail. Deux murs de colonnes (four et froid) sont placés côté entrée, autour du tableau électrique.
+- Un grand îlot central d'environ 3 m accueille 4 tabourets.
+- Une table pour 6 fait la transition avec le salon.
 - On obtient un seul grand volume de la façade rue jusqu'au jardin, la lumière traverse tout le niveau.
 
 Rendus photoréalistes : générés dans Runway (salon, vue du salon vers la cuisine, cuisine depuis l'entrée).
