@@ -29,7 +29,7 @@ Plans : `plans_rdc.png` (schéma de principe non coté).
 - Escalier conservé à l'identique (simple rafraîchissement de la finition bois possible).
 
 ## 5. Matériaux et lumière
-Parquet chêne clair grandes lames continu sur tout le niveau, murs blanc chaud, façades de cuisine greige mat sans poignées, détails chêne cannelé, plan quartz effet travertin, suspensions laiton brossé au-dessus de l'îlot, rubans LED indirects, suspension sculpturale dans la double hauteur.
+Parquet chêne clair en point de Hongrie continu sur tout le niveau, murs blanc chaud, façades de cuisine greige mat sans poignées, détails chêne cannelé, plan quartz effet travertin, suspensions laiton brossé au-dessus de l'îlot, rubans LED indirects, suspension sculpturale dans la double hauteur.
 
 ## 6. Points à valider sur place
 Relevé coté, sondage des murs, plans du constructeur si disponibles, position des chutes et de la VMC, et accord de la copropriété (syndic / assemblée générale) avant toute intervention sur un mur porteur, puisqu'il s'agit d'un appartement.

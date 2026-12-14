@@ -119,7 +119,7 @@ pages.append(room("salon", "Le salon", "09 · Rendus", "Un salon généreux, qui
  "Escalier conservé, rafraîchi : marches en chêne clair et garde-corps fin."]))
 
 # matériaux
-PAL = [("#F6F2EB","Murs","blanc cassé chaud"),("#D9BF98","Sol","parquet chêne clair grandes lames"),("#E8E3D9","Cuisine","façades greige mat sans poignée"),
+PAL = [("#F6F2EB","Murs","blanc cassé chaud"),("#D9BF98","Sol","parquet chêne clair point de Hongrie"),("#E8E3D9","Cuisine","façades greige mat sans poignée"),
        ("#E6DDCF","Plans","travertin / quartz effet travertin"),("#F1EBDD","Crédence","zellige crème fait main"),("#9FB09A","Touches","vert sauge"),
        ("#C47A57","Touches","terracotta"),("#B07A4A","Cuir","cognac"),("#C9A46A","Détails","laiton brossé")]
 sw = "".join(f'<div class="sw"><i style="background:{c}"></i><b>{a}</b><span>{b}</span></div>' for c,a,b in PAL)
