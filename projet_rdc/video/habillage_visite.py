@@ -46,8 +46,9 @@ TITLES = [
     (8.0, 11.8, "ARCHE & PLAFOND TERRACOTTA", "L'entrée"),
     (15.6, 19.4, "TABLE OVALE EN TRAVERTIN", "La salle à manger"),
     (23.2, 27.0, "CANAPÉ SOUS L'ESCALIER", "Le salon"),
-    (30.8, 34.6, "GRANDE ARCHE · ÎLOT DE 2,40 M", "La cuisine"),
-    (38.4, 42.2, "RANGEMENTS SUR MESURE", "Le couloir"),
+    (29.6, 33.2, "FACE À LA FRAME TV", "Côté canapé"),
+    (35.6, 39.0, "GRANDE ARCHE · ÎLOT DE 2,40 M", "La cuisine"),
+    (41.4, 44.9, "RANGEMENTS SUR MESURE", "Le couloir"),
 ]
 
 def overlay(img, t):
